@@ -1,6 +1,5 @@
 // CompraÊ - catálogo demonstrativo e fluxo inicial de carrinho.
 const WHATSAPP_NUMBER = ""; // Opcional: DDI + DDD + número. Ex.: 5587999999999
-const ORDER_EMAIL_ENDPOINT = ""; // URL do Worker após publicar: https://SEU-WORKER.workers.dev/api/order-email
 const ORDER_RECEIVER_EMAIL = "comprae.shopper@gmail.com";
 
 const products = [
@@ -61,8 +60,33 @@ function renderCart(){
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false")}
 function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","true")}
 function buildOrderMessage(data){
-  const lines=cart.map(item=>{const p=products.find(p=>p.id===item.id);return `• ${p.name} | ${item.qty} x ${money(p.price)} = ${money(p.price*item.qty)}`}).join("\n");
-  return `*NOVO PEDIDO — COMPRAÊ*\n\n*Cliente:* ${data.nome}\n*WhatsApp:* ${data.telefone}\n*E-mail:* ${data.email||"Não informado"}\n*Endereço:* ${data.endereco}, ${data.numero} — ${data.bairro}\n*Referência:* ${data.referencia||"Não informada"}\n\n*PRODUTOS*\n${lines}\n\n*Subtotal:* ${money(getSubtotal())}\n*Entrega:* A confirmar\n*Forma de pagamento:* ${data.pagamento}\n*Observações:* ${data.observacoes||"Nenhuma"}\n\n*Total dos produtos: ${money(getSubtotal())}*\n\n_Aguardar confirmação da equipe CompraÊ._`;
+  const lines=cart.map(item=>{
+    const p=products.find(product=>product.id===item.id);
+    if(!p) return "";
+    return `- ${p.name} | ${item.qty} x ${money(p.price)} = ${money(p.price*item.qty)}`;
+  }).filter(Boolean).join("\n");
+
+  return [
+    "NOVO PEDIDO — COMPRAÊ",
+    "",
+    `Cliente: ${data.nome}`,
+    `WhatsApp: ${data.telefone}`,
+    `E-mail: ${data.email || "Não informado"}`,
+    `Endereço: ${data.endereco}, ${data.numero} — ${data.bairro}`,
+    `Ponto de referência: ${data.referencia || "Não informado"}`,
+    "",
+    "PRODUTOS",
+    lines,
+    "",
+    `Subtotal: ${money(getSubtotal())}`,
+    "Entrega: a confirmar",
+    `Forma de pagamento: ${data.pagamento}`,
+    `Observações: ${data.observacoes || "Nenhuma"}`,
+    "",
+    `TOTAL DOS PRODUTOS: ${money(getSubtotal())}`,
+    "",
+    "Aguardar confirmação da equipe CompraÊ."
+  ].join("\n");
 }
 
 productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn){addToCart(Number(btn.dataset.add));btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}});
@@ -76,41 +100,23 @@ document.getElementById("cartOverlay").addEventListener("click",closeCart);
 document.getElementById("checkoutButton").addEventListener("click",()=>{closeCart();document.getElementById("checkoutModal").classList.add("show")});
 document.getElementById("closeCheckout").addEventListener("click",()=>document.getElementById("checkoutModal").classList.remove("show"));
 document.getElementById("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")e.currentTarget.classList.remove("show")});
-document.getElementById("checkoutForm").addEventListener("submit", async e=>{
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
   e.preventDefault();
   if(!cart.length) return;
-  if(!ORDER_EMAIL_ENDPOINT){
-    alert("O recebimento por e-mail está definido para " + ORDER_RECEIVER_EMAIL + ", mas falta publicar e configurar o serviço de envio. Consulte a pasta docs do projeto.");
-    return;
-  }
+
   const form=e.currentTarget;
-  const submitButton=form.querySelector('button[type="submit"]');
-  const originalText=submitButton.innerHTML;
+  if(!form.reportValidity()) return;
+
   const data=Object.fromEntries(new FormData(form).entries());
-  const items=cart.map(item=>{const p=products.find(product=>product.id===item.id);return {name:p.name,qty:item.qty,price:p.price};});
-  submitButton.disabled=true;
-  submitButton.textContent="Enviando pedido...";
-  try{
-    const response=await fetch(ORDER_EMAIL_ENDPOINT,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({...data,items})
-    });
-    const result=await response.json();
-    if(!response.ok || !result.success) throw new Error(result.error || "Falha no envio.");
-    alert(`Pedido ${result.orderId} enviado com sucesso para ${ORDER_RECEIVER_EMAIL}! A equipe CompraÊ confirmará os detalhes.`);
-    if(WHATSAPP_NUMBER){
-      const message=buildOrderMessage(data);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
-    }
-    cart=[];saveCart();renderCart();form.reset();
-    document.getElementById("checkoutModal").classList.remove("show");
-  }catch(error){
-    alert("Não foi possível enviar o pedido. Tente novamente ou entre em contato com a equipe. Detalhe: " + error.message);
-  }finally{
-    submitButton.disabled=false;
-    submitButton.innerHTML=originalText;
-  }
+  const subject=`Novo pedido CompraÊ — ${data.nome}`;
+  const body=buildOrderMessage(data);
+  const mailto=`mailto:${ORDER_RECEIVER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  // Abre o aplicativo de e-mail padrão do computador ou celular.
+  // O cliente ainda precisa conferir e tocar em Enviar no aplicativo.
+  window.location.href=mailto;
+
+  alert("Seu aplicativo de e-mail será aberto com o pedido preenchido. Confira a mensagem e toque em Enviar para encaminhá-la à CompraÊ.");
 });
 document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.getElementById("mainNav");const open=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(open))});
 document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
