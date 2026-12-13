@@ -1,0 +1,13 @@
+COMPRAÊ — SITE ATUALIZADO
+
+- Banner promocional removido.
+- Logotipo CompraÊ com transparência alfa mantido no cabeçalho e rodapé.
+- Checkout preparado para enviar pedidos por e-mail ao endereço comprae.shopper@gmail.com.
+- Incluído Cloudflare Worker em functions/api/order-email.js.
+- Instruções de ativação em docs/CONFIGURAR-EMAIL.md.
+
+IMPORTANTE: o envio real por e-mail ainda depende de publicar o Worker, configurar uma conta Resend, verificar um domínio remetente e preencher ORDER_EMAIL_ENDPOINT em js/app.js. Não publique chaves secretas no GitHub nem no JavaScript do navegador.
+
+O catálogo atual é demonstrativo e deve ser conectado a um banco de dados/validação no servidor antes de uso comercial.
+
+ATUALIZACAO: O Worker em functions/api/order-email.js agora envia dois anexos PDF por pedido: formato A4 e formato de impressora termica 58 mm. Consulte docs/CONFIGURAR-EMAIL.md e publique novamente o Worker.

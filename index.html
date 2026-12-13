@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0754a6">
+  <meta name="description" content="CompraÊ — Você escolhe. Nós compramos. Você recebe!">
+  <title>CompraÊ | Compras & Entregas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="top-strip">Compras práticas, sem sair de casa <span>•</span> Arcoverde - PE</div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="CompraÊ início"><img class="brand-logo" src="assets/logo/logo-comprae-transparente.png" alt="CompraÊ — Compras &amp; Entregas"></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#inicio">Categorias</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#produtos">Produtos</a>
+    </nav>
+    <button class="cart-button" id="openCart" aria-label="Abrir carrinho">
+      <span class="cart-icon">🛒</span> Carrinho <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="category-section section-wrap" id="inicio">
+      <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHA POR CATEGORIA</span><h2>O que você está procurando?</h2></div>
+        <p>Encontre tudo com praticidade.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-bubble market" data-category="Mercado"><span class="bubble-icon">🛒</span><strong>Mercado</strong><small>Itens para o dia a dia</small></button>
+        <button class="category-bubble pharmacy" data-category="Farmácia"><span class="bubble-icon">✚</span><strong>Farmácia</strong><small>Cuidados e bem-estar</small></button>
+        <button class="category-bubble pet" data-category="Pet Shop"><span class="bubble-icon">🐾</span><strong>Pet Shop</strong><small>Carinho para seu pet</small></button>
+        <button class="category-bubble produce" data-category="Frutas e Hortifruti"><span class="bubble-icon">🍎</span><strong>Frutas e Hortifruti</strong><small>Fresquinho para você</small></button>
+      </div>
+    </section>
+
+    <section class="products-section" id="produtos">
+      <div class="section-wrap">
+        <div class="section-heading products-heading">
+          <div><span class="eyebrow">VITRINE COMPRAÊ</span><h2>Produtos em destaque</h2><p class="muted">Uma seleção para começar suas compras.</p></div>
+          <label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label>
+        </div>
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip active" data-filter="Todos">Todos</button>
+          <button class="filter-chip" data-filter="Mercado">Mercado</button>
+          <button class="filter-chip" data-filter="Farmácia">Farmácia</button>
+          <button class="filter-chip" data-filter="Pet Shop">Pet Shop</button>
+          <button class="filter-chip" data-filter="Frutas e Hortifruti">Frutas e Hortifruti</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="catalog-note">* Produtos e preços ilustrativos para demonstração. Consulte disponibilidade e valores no atendimento.</p>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="como-funciona">
+      <div class="section-heading centered"><span class="eyebrow">É SIMPLES ASSIM</span><h2>Como funciona?</h2><p>Do seu pedido até a sua porta, sem complicação.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">🔎</div><h3>Escolha seus produtos</h3><p>Navegue pelas categorias e adicione ao carrinho o que precisa.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">📝</div><h3>Finalize seu pedido</h3><p>Informe seus dados e confira os produtos e valores antes de enviar.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">🛵</div><h3>Receba suas compras</h3><p>A equipe confirma os detalhes e combina a entrega com você.</p></article>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div><span class="eyebrow">COMPRAÊ — COMPRAS & ENTREGAS</span><h2>Seu tempo vale muito.<br><span>Deixe as compras com a gente!</span></h2><p>Monte seu carrinho e envie seu pedido em poucos passos.</p></div>
+      <a href="#produtos" class="button button-white">Ver produtos <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio" aria-label="CompraÊ início"><img class="brand-logo" src="assets/logo/logo-comprae-transparente.png" alt="CompraÊ — Compras &amp; Entregas"></a>
+    <p>Você escolhe. Nós compramos. Você recebe!</p>
+    <div class="footer-bottom"><span>© <span id="year"></span> CompraÊ. Todos os direitos reservados.</span><span>Desenvolvido por <strong>Dev.Okyak</strong></span></div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">SEU PEDIDO</span><h2>Meu carrinho</h2></div><button id="closeCart" class="close-button" aria-label="Fechar carrinho">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart"><span>🛒</span><strong>Seu carrinho está vazio</strong><p>Adicione produtos para começar.</p></div></div>
+    <div class="cart-summary"><div><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div><small>A taxa de entrega será confirmada no atendimento.</small><button id="checkoutButton" class="button button-primary full-button" disabled>Finalizar pedido <span>→</span></button></div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="close-button modal-close" id="closeCheckout" aria-label="Fechar">×</button>
+      <span class="eyebrow">SÓ MAIS UM PASSO</span><h2 id="checkoutTitle">Finalizar pedido</h2>
+      <p class="muted">Preencha seus dados para enviar o pedido à equipe CompraÊ por e-mail.</p>
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <label>Nome completo<input name="nome" required placeholder="Seu nome"></label>
+          <label>WhatsApp<input name="telefone" required type="tel" placeholder="(87) 99999-9999"></label>
+          <label class="span-two">E-mail<input name="email" type="email" placeholder="voce@email.com"></label>
+          <label class="span-two">Endereço<input name="endereco" required placeholder="Rua, avenida..."></label>
+          <label>Número<input name="numero" required placeholder="Nº"></label>
+          <label>Bairro<input name="bairro" required placeholder="Seu bairro"></label>
+          <label class="span-two">Ponto de referência<input name="referencia" placeholder="Próximo a..."></label>
+          <label class="span-two">Observações<textarea name="observacoes" rows="3" placeholder="Alguma orientação para seu pedido?"></textarea></label>
+          <label class="span-two">Forma de pagamento<select name="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega (consultar)</option></select></label>
+        </div>
+        <div class="checkout-total"><span>Total dos produtos</span><strong id="checkoutTotal">R$ 0,00</strong></div>
+        <p class="form-disclaimer">A taxa de entrega e a disponibilidade dos produtos serão confirmadas pela equipe antes da conclusão.</p>
+        <button class="button button-primary full-button" type="submit">Enviar pedido <span>↗</span></button>
+        <p class="form-disclaimer">O pedido será encaminhado para comprae.shopper@gmail.com após a configuração do serviço de e-mail.</p>
+      </form>
+    </section>
+  </div>
+
+  <a class="whatsapp-float" id="whatsappHelp" href="#" target="_blank" rel="noopener" aria-label="Atendimento pelo WhatsApp">◔</a>
+  <script src="js/app.js"></script>
+</body>
+</html>
