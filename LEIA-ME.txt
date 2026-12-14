@@ -10,6 +10,13 @@ COMO EDITAR OS PRODUTOS
    - weight: peso ou volume (ex.: 1 kg, 500 g, 1 L, 1 maço)
    - unit: unidade de venda (ex.: kg, unidade, pacote, maço)
    - description: descrição curta
+   - salesOptions: opções de venda com preço individual (quando o produto puder ser vendido de mais de uma forma).
+
+EXEMPLO: BANANA-PRATA
+A banana possui três opções: Por Kg, Por unidade e Por dúzia (12 bananas).
+Para editar os preços, no index.html procure o produto Banana-prata e altere o campo price de cada opção dentro de salesOptions. Use null enquanto o preço não estiver definido.
+
+Exemplo de opção: {"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"}
 4. Para trocar a foto, coloque a nova imagem em assets/products/ e atualize o campo image.
 5. Salve o index.html e publique os arquivos no GitHub Pages.
 

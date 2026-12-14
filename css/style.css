@@ -253,3 +253,86 @@ body{background:#fff;color:var(--ink)}
 .filter-chip.is-coming-soon-chip{cursor:not-allowed;opacity:.58;background:#f3f5f7}
 .filter-chip.is-coming-soon-chip:hover{background:#f3f5f7;border-color:#dce7f1;color:#5f7185}
 .product-unit{display:block;color:#7b8b9b;font-size:10px;font-weight:800;margin:-8px 0 12px}
+
+/* Opções de venda (ex.: kg, unidade ou dúzia) */
+.sale-option-label{display:block;font-size:10px;font-weight:900;color:#51677e;margin:0 0 5px}
+.sale-option-select{width:100%;border:1px solid #dce6ef;border-radius:9px;padding:9px 10px;background:#fff;color:var(--navy);font:inherit;font-size:11px;font-weight:800;margin-bottom:8px;outline:none}
+.sale-option-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0875bb18}
+.product-price small{font-size:10px;color:#7b8b9b;font-weight:700}
+
+
+/* ============================================================
+   CORREÇÃO DE ZOOM E SOBREPOSIÇÃO DOS PRODUTOS
+   Mantém a foto dentro da área visual e o nome sempre abaixo.
+   ============================================================ */
+.product-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+  align-items:stretch;
+}
+.product-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  isolation:isolate;
+}
+.product-visual{
+  position:relative;
+  z-index:0;
+  flex:0 0 auto;
+  width:100%;
+  height:clamp(135px,18vw,190px);
+  overflow:hidden;
+}
+.product-visual img{
+  position:relative;
+  z-index:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-fit:contain;
+}
+.product-category{z-index:1;max-width:calc(100% - 24px)}
+.product-info{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  background:#fff;
+  overflow-wrap:anywhere;
+}
+.product-info h3{
+  position:static;
+  display:block;
+  min-width:0;
+  max-width:100%;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.product-info p{line-height:1.45;overflow-wrap:anywhere}
+.product-bottom{margin-top:auto;align-items:center;flex-wrap:wrap}
+.sale-option-select{max-width:100%;min-width:0}
+
+/* Crédito do desenvolvedor discreto no rodapé */
+.footer-bottom .dev-credit{
+  color:#a3afbb;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.02em;
+}
+.footer-bottom .dev-credit strong{
+  color:#8796a6;
+  font-weight:600;
+}
+@media(max-width:520px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-visual{height:clamp(112px,34vw,155px)}
+  .product-info{padding:11px}
+  .product-info h3{font-size:clamp(12px,3.4vw,15px)}
+}
+@media(max-width:340px){
+  .product-grid{grid-template-columns:minmax(0,1fr)}
+}

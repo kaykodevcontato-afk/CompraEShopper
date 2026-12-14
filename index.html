@@ -79,7 +79,7 @@
   <footer class="site-footer">
     <a class="brand footer-brand" href="#inicio" aria-label="CompraÊ início"><img class="brand-logo" src="assets/logo/logo-comprae-transparente.png" alt="CompraÊ — Compras &amp; Entregas"></a>
     <p>Você escolhe. Nós compramos. Você recebe!</p>
-    <div class="footer-bottom"><span>© <span id="year"></span> CompraÊ. Todos os direitos reservados.</span><span>Desenvolvido por <strong>Dev.Okyak</strong></span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> CompraÊ. Todos os direitos reservados.</span><span class="dev-credit">Desenvolvido por <strong>Dev.Okyak</strong></span></div>
   </footer>
 
   <div class="cart-overlay" id="cartOverlay"></div>
@@ -120,6 +120,7 @@
        Para alterar um produto, modifique os campos abaixo:
        name = nome | image = caminho da foto | price = preço em reais
        weight = peso/volume | unit = unidade de venda | description = descrição
+       salesOptions = opções de venda (cada uma pode ter preço próprio).
        Para preço a confirmar, use null. Para adicionar produto, copie um bloco {...}.
        As fotos ficam na pasta assets/products/.
        ============================================================ -->
@@ -132,11 +133,11 @@
     {"id":5,"name":"Creme dental","description":"Higiene bucal","price":7.50,"weight":"90 g","unit":"unidade","category":"Farmácia","icon":"🪥"},
     {"id":6,"name":"Ração para cães","description":"Alimento para seu melhor amigo","price":18.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐶"},
     {"id":7,"name":"Ração para gatos","description":"Nutrição para seu gatinho","price":21.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐱"},
-    {"id":8,"name":"Banana-prata","description":"Fruta selecionada","price":5.99,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/Frutas e Hortifruti/banana-prata.webp"},
-    {"id":9,"name":"Maçã nacional","description":"Fruta fresca","price":9.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/Frutas e Hortifruti/maca-nacional.webp"},
-    {"id":10,"name":"Tomate fresco","description":"Ideal para suas receitas","price":7.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/Frutas e Hortifruti/tomate-fresco.webp"},
-    {"id":11,"name":"Coentro fresco","description":"Tempero fresco","price":null,"weight":"1 maço","unit":"maço","category":"Frutas e Hortifruti","image":"assets/products/Frutas e Hortifruti/coentro-fresco.webp"},
-    {"id":12,"name":"Laranja-pera","description":"Fruta cítrica selecionada","price":null,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/Frutas e Hortifruti/laranja-pera.webp"}
+    {"id":8,"name":"Banana-prata","description":"Escolha como deseja comprar","weight":"Venda por peso ou quantidade","category":"Frutas e Hortifruti","image":"assets/products/banana-prata.webp","salesOptions":[{"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"},{"id":"unidade","label":"Por unidade","unit":"unidade","price":null,"detail":"1 banana"},{"id":"duzia","label":"Por dúzia (12) ","unit":"dúzia","price":null,"detail":"12 bananas"}]},
+    {"id":9,"name":"Maçã nacional","description":"Fruta fresca","price":9.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/maca-nacional.webp"},
+    {"id":10,"name":"Tomate fresco","description":"Ideal para suas receitas","price":7.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/tomate-fresco.webp"},
+    {"id":11,"name":"Coentro fresco","description":"Tempero fresco","price":null,"weight":"1 maço","unit":"maço","category":"Frutas e Hortifruti","image":"assets/products/coentro-fresco.webp"},
+    {"id":12,"name":"Laranja-pera","description":"Fruta cítrica selecionada","price":null,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/laranja-pera.webp"}
   ]
   </script>
 

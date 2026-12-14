@@ -15,25 +15,51 @@ function saveCart(){ localStorage.setItem("comprae-cart",JSON.stringify(cart)); 
 function renderProducts(){
   const term = document.getElementById("productSearch").value.trim().toLowerCase();
   const visible = products.filter(p => (activeFilter==="Todos" || p.category===activeFilter) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
-  productGrid.innerHTML = visible.length ? visible.map(p => `
+  productGrid.innerHTML = visible.length ? visible.map(p => {
+    const options = p.salesOptions || [];
+    const firstOption = options[0];
+    const shownPrice = options.length ? firstOption.price : p.price;
+    return `
     <article class="product-card">
-      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.icon}</div>
-      <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p><small class="product-unit">${p.weight || ""}${p.unit ? ` · Venda por ${p.unit}` : ""}</small>
-        <div class="product-bottom"><strong class="product-price">${p.price == null ? "Consulte" : money(p.price)}</strong><button class="add-button" data-add="${p.id}" aria-label="Adicionar ${p.name}">+</button></div>
+      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.icon || ""}</div>
+      <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p>
+        ${options.length ? `<label class="sale-option-label" for="sale-${p.id}">Como deseja comprar?</label><select class="sale-option-select" id="sale-${p.id}" data-sale-option="${p.id}">${options.map((o,i)=>`<option value="${o.id}">${o.label} — ${o.price == null ? "Consulte" : money(o.price)}</option>`).join("")}</select><small class="product-unit">${firstOption.detail || "Selecione uma opção"}</small>` : `<small class="product-unit">${p.weight || ""}${p.unit ? ` · Venda por ${p.unit}` : ""}</small>`}
+        <div class="product-bottom"><strong class="product-price">${shownPrice == null ? "Consulte" : money(shownPrice)}${options.length ? `<small> / ${firstOption.unit}</small>` : ""}</strong><button class="add-button" data-add="${p.id}" data-option="${firstOption ? firstOption.id : ""}" aria-label="Adicionar ${p.name}">+</button></div>
       </div>
-    </article>`).join("") : `<p class="muted">Nenhum produto encontrado.</p>`;
+    </article>`;
+  }).join("") : `<p class="muted">Nenhum produto encontrado.</p>`;
 }
-function addToCart(id){
-  const found=cart.find(item=>item.id===id);
-  if(found) found.qty++; else cart.push({id,qty:1});
+function getSelectedOption(productId){
+  const select=document.querySelector(`[data-sale-option="${productId}"]`);
+  const p=products.find(product=>product.id===productId);
+  return p && p.salesOptions ? p.salesOptions.find(option=>option.id===(select ? select.value : p.salesOptions[0].id)) : null;
+}
+function addToCart(id, optionId=""){
+  const p=products.find(product=>product.id===id);
+  const option=p && p.salesOptions ? p.salesOptions.find(o=>o.id===optionId) : null;
+  const key=option ? option.id : "default";
+  const found=cart.find(item=>item.id===id && (item.optionId || "default")===key);
+  if(found) found.qty++; else cart.push({id,optionId:key,qty:1});
   saveCart(); renderCart();
 }
-function changeQty(id,delta){
-  const item=cart.find(i=>i.id===id); if(!item)return;
-  item.qty+=delta; if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+function changeQty(id,delta,optionId="default"){
+  const item=cart.find(i=>i.id===id && (i.optionId || "default")===optionId); if(!item)return;
+  item.qty+=delta; if(item.qty<=0) cart=cart.filter(i=>!(i.id===id && (i.optionId || "default")===optionId));
   saveCart(); renderCart();
 }
-function getSubtotal(){return cart.reduce((sum,item)=>{const p=products.find(p=>p.id===item.id);return sum+(p && p.price != null ? p.price*item.qty : 0)},0)}
+function getItemPrice(p,item){
+  if(p.salesOptions){const option=p.salesOptions.find(o=>o.id===(item.optionId || p.salesOptions[0].id));return option ? option.price : null;}
+  return p.price;
+}
+function getItemUnit(p,item){
+  if(p.salesOptions){const option=p.salesOptions.find(o=>o.id===(item.optionId || p.salesOptions[0].id));return option ? option.unit : "unidade";}
+  return p.unit || "unidade";
+}
+function getItemDescription(p,item){
+  if(p.salesOptions){const option=p.salesOptions.find(o=>o.id===(item.optionId || p.salesOptions[0].id));return option ? option.detail : "";}
+  return p.weight || p.unit || "unidade";
+}
+function getSubtotal(){return cart.reduce((sum,item)=>{const p=products.find(p=>p.id===item.id);const price=p ? getItemPrice(p,item) : null;return sum+(price != null ? price*item.qty : 0)},0)}
 function renderCart(){
   const count=cart.reduce((sum,item)=>sum+item.qty,0);
   document.getElementById("cartCount").textContent=count;
@@ -44,7 +70,9 @@ function renderCart(){
   if(!cart.length){container.innerHTML='<div class="empty-cart"><span>🛒</span><strong>Seu carrinho está vazio</strong><p>Adicione produtos para começar.</p></div>';return;}
   container.innerHTML=cart.map(item=>{
     const p=products.find(p=>p.id===item.id); if(!p)return "";
-    return `<div class="cart-line"><div class="cart-line-icon">${p.icon}</div><div><strong>${p.name}</strong><small>${p.price == null ? "Preço a confirmar" : `${money(p.price)} / ${p.unit || "unidade"}`}</small><div class="qty-controls"><button data-qty="${p.id}" data-delta="-1">−</button><b>${item.qty}</b><button data-qty="${p.id}" data-delta="1">+</button></div></div><strong class="cart-line-total">${p.price == null ? "A confirmar" : money(p.price*item.qty)}</strong></div>`;
+    const price=getItemPrice(p,item), unit=getItemUnit(p,item), detail=getItemDescription(p,item);
+    const optionKey=item.optionId || "default";
+    return `<div class="cart-line"><div class="cart-line-icon">${p.icon || "🛒"}</div><div><strong>${p.name}</strong><small>${detail} · ${price == null ? "Preço a confirmar" : `${money(price)} / ${unit}`}</small><div class="qty-controls"><button data-qty="${p.id}" data-option="${optionKey}" data-delta="-1">−</button><b>${item.qty}</b><button data-qty="${p.id}" data-option="${optionKey}" data-delta="1">+</button></div></div><strong class="cart-line-total">${price == null ? "A confirmar" : money(price*item.qty)}</strong></div>`;
   }).join("");
 }
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false")}
@@ -53,7 +81,8 @@ function buildOrderMessage(data){
   const lines=cart.map(item=>{
     const p=products.find(product=>product.id===item.id);
     if(!p) return "";
-    return p.price == null ? `- ${p.name} (${p.weight || p.unit || "unidade"}) | Quantidade: ${item.qty} | Preço a confirmar` : `- ${p.name} (${p.weight || p.unit || "unidade"}) | ${item.qty} x ${money(p.price)} = ${money(p.price*item.qty)}`;
+    const price=getItemPrice(p,item), unit=getItemUnit(p,item), detail=getItemDescription(p,item);
+    return price == null ? `- ${p.name} (${detail} / ${unit}) | Quantidade: ${item.qty} | Preço a confirmar` : `- ${p.name} (${detail} / ${unit}) | ${item.qty} x ${money(price)} = ${money(price*item.qty)}`;
   }).filter(Boolean).join("\n");
 
   return [
@@ -79,11 +108,12 @@ function buildOrderMessage(data){
   ].join("\n");
 }
 
-productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn){addToCart(Number(btn.dataset.add));btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}});
+productGrid.addEventListener("change",e=>{const select=e.target.closest("[data-sale-option]");if(!select)return;const p=products.find(product=>product.id===Number(select.dataset.saleOption));const option=p.salesOptions.find(o=>o.id===select.value);const card=select.closest(".product-info");card.querySelector(".product-unit").textContent=option.detail || "";card.querySelector(".product-price").innerHTML=`${option.price == null ? "Consulte" : money(option.price)}<small> / ${option.unit}</small>`;card.querySelector("[data-add]").dataset.option=option.id;});
+productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn){addToCart(Number(btn.dataset.add),btn.dataset.option || "");btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}});
 document.getElementById("filterRow").addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()});
 document.getElementById("productSearch").addEventListener("input",renderProducts);
 document.querySelectorAll(".category-bubble[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.category;document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));document.getElementById("produtos").scrollIntoView({behavior:"smooth"});renderProducts()}));
-document.getElementById("cartItems").addEventListener("click",e=>{const btn=e.target.closest("[data-qty]");if(btn)changeQty(Number(btn.dataset.qty),Number(btn.dataset.delta))});
+document.getElementById("cartItems").addEventListener("click",e=>{const btn=e.target.closest("[data-qty]");if(btn)changeQty(Number(btn.dataset.qty),Number(btn.dataset.delta),btn.dataset.option || "default")});
 document.getElementById("openCart").addEventListener("click",openCart);
 document.getElementById("closeCart").addEventListener("click",closeCart);
 document.getElementById("cartOverlay").addEventListener("click",closeCart);
