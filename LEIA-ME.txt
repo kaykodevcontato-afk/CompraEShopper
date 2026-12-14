@@ -1,38 +1,28 @@
-COMPRAÊ — ESCOLHA DA MODALIDADE PELO CLIENTE
+COMPRAÊ — VERSÃO CORRIGIDA
 
-ATUALIZAÇÃO
-- Produtos com salesOptions agora exibem um seletor sem opção pré-selecionada.
-- O cliente precisa escolher a modalidade antes de adicionar ao carrinho.
-- O botão de adicionar começa desativado e só é liberado após a escolha.
-- Cada modalidade mantém seu próprio preço, unidade e descrição.
-- Carrinho e pedido identificam a opção selecionada.
-- Produtos sem salesOptions continuam sendo adicionados normalmente.
+COMO PUBLICAR NO GITHUB PAGES
+1. Extraia este ZIP.
+2. Envie o conteúdo da pasta CompraE_Corrigido para a raiz do repositório GitHub.
+3. Confirme que index.html fica na raiz e que as pastas css, js e assets também ficam na raiz.
+4. Aguarde o GitHub Pages atualizar e recarregue o site com Ctrl+F5.
 
-COMO CADASTRAR OPÇÕES NO index.html
-Dentro do bloco JSON da categoria, inclua salesOptions no produto:
+CORREÇÕES REALIZADAS
+- Corrigidos os erros de sintaxe no catálogo Frutas e Hortifruti que impediam o carregamento dos produtos.
+- Restauradas as cinco imagens: banana, maçã, tomate, coentro e laranja.
+- Corrigido o caminho da logo para o arquivo WEBP existente.
+- Banana: Kg, unidade e dúzia.
+- Maçã: Kg e unidade.
+- Tomate: Kg e unidade.
+- Laranja: Kg, unidade e dúzia.
+- Coentro: venda por maço.
+- Preços permanecem como “Consulte” (null), sem inventar valores.
+- A Farmácia continua marcada como EM BREVE e seus produtos não aparecem no catálogo público.
+- O carregamento do catálogo agora informa no console qual bloco contém JSON inválido, sem interromper as outras categorias.
 
-"salesOptions": [
-  {"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"},
-  {"id":"unidade","label":"Por unidade","unit":"unidade","price":1.50,"detail":"1 unidade"},
-  {"id":"duzia","label":"Por dúzia (12)","unit":"dúzia","price":15.00,"detail":"12 unidades"}
-]
+EDITAR PRODUTOS
+O catálogo está no index.html, nos blocos JSON com IDs products-mercado, products-farmacia, products-pet-shop e products-frutas-hortifruti.
+As imagens dos hortifrútis estão em assets/products/.
+A logo está em assets/logo/.
 
-Para melancia, por exemplo:
-"salesOptions": [
-  {"id":"metade","label":"Metade","unit":"metade","price":8.50,"detail":"1/2 melancia"},
-  {"id":"inteira","label":"Inteira","unit":"unidade","price":16.00,"detail":"1 melancia inteira"}
-]
-
-Altere os preços para os valores reais da loja. Não use preços de exemplo sem conferir.
-
-PUBLICAÇÃO
-Extraia o ZIP e substitua os arquivos do projeto no GitHub Pages, mantendo a estrutura de pastas.
-
-
-SEJA PARCEIRO
-- O menu "Seja parceiro" leva à seção de apresentação dos planos.
-- Lojas podem clicar em "Quero ser parceiro" para abrir um e-mail preenchido.
-- E-mail de contato: comprae.shopper@gmail.com
-- Planos apresentados: Vitrine, Destaque e Parceiro+.
-- Os valores são sob consulta; condições e disponibilidade devem ser negociadas.
-- Para alterar o e-mail, procure por "comprae.shopper@gmail.com" no index.html.
+EMAIL
+O checkout continua abrindo o aplicativo de e-mail padrão com a mensagem preenchida. O cliente ainda precisa tocar em Enviar. Consulte docs/CONFIGURAR-EMAIL.md.

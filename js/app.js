@@ -11,13 +11,21 @@ const PRODUCT_CATALOG_IDS = [
 ];
 const products = PRODUCT_CATALOG_IDS.flatMap(id => {
   const catalog = document.getElementById(id);
-  return catalog ? JSON.parse(catalog.textContent) : [];
-});
+  if (!catalog) return [];
+  try {
+    const parsed = JSON.parse(catalog.textContent);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error(`Erro no cadastro de produtos (${id}). Confira as vírgulas e chaves do JSON.`, error);
+    return [];
+  }
+}).filter(product => product.category !== "Farmácia"); // Farmácia fica indisponível enquanto estiver EM BREVE.
+
 
 let cart = JSON.parse(localStorage.getItem("comprae-cart") || "[]");
 let activeFilter = "Todos";
 
-const money = value => value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const money = value => Number(value || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const productGrid = document.getElementById("productGrid");
 
 function saveCart(){ localStorage.setItem("comprae-cart",JSON.stringify(cart)); }
