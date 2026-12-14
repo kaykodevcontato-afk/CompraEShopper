@@ -77,7 +77,7 @@ function getItemDescription(p,item){
   if(p.salesOptions){const option=p.salesOptions.find(o=>o.id===(item.optionId || p.salesOptions[0].id));return option ? option.detail : "";}
   return p.weight || p.unit || "unidade";
 }
-function getSubtotal(){return cart.reduce((sum,item)=>{const p=products.find(p=>p.id===item.id);const price=p ? getItemPrice(p,item) : null;return sum+(price != null ? price*item.qty : 0)},0)}
+function getSubtotal(){return cart.reduce((sum,item)=>{const p=products.find(p=>Number(p.id)===Number(item.id));const price=p ? getItemPrice(p,item) : null;return sum+(price != null ? price*item.qty : 0)},0)}
 function renderCart(){
   const count=cart.reduce((sum,item)=>sum+item.qty,0);
   document.getElementById("cartCount").textContent=count;
@@ -87,7 +87,7 @@ function renderCart(){
   const container=document.getElementById("cartItems");
   if(!cart.length){container.innerHTML='<div class="empty-cart"><span>🛒</span><strong>Seu carrinho está vazio</strong><p>Adicione produtos para começar.</p></div>';return;}
   container.innerHTML=cart.map(item=>{
-    const p=products.find(p=>p.id===item.id); if(!p)return "";
+    const p=products.find(p=>Number(p.id)===Number(item.id)); if(!p)return "";
     const price=getItemPrice(p,item), unit=getItemUnit(p,item), detail=getItemDescription(p,item);
     const optionKey=item.optionId || "default";
     return `<div class="cart-line"><div class="cart-line-icon">${p.icon || "🛒"}</div><div><strong>${p.name}</strong><small>${detail} · ${price == null ? "Preço a confirmar" : `${money(price)} / ${unit}`}</small><div class="qty-controls"><button data-qty="${p.id}" data-option="${optionKey}" data-delta="-1">−</button><b>${item.qty}</b><button data-qty="${p.id}" data-option="${optionKey}" data-delta="1">+</button></div></div><strong class="cart-line-total">${price == null ? "A confirmar" : money(price*item.qty)}</strong></div>`;
@@ -95,10 +95,21 @@ function renderCart(){
 }
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false")}
 function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","true")}
-function clearCartAfterOrder(){cart=[];saveCart();renderCart();document.getElementById("copyOrderFeedback").textContent="Pedido concluído! Seu carrinho foi esvaziado.";}
+function clearCartAfterOrder(){
+  cart=[];
+  saveCart();
+  renderCart();
+  pendingOrderData=null;
+  document.getElementById("confirmInstagramSent").hidden=true;
+  document.getElementById("saveCartReturn").hidden=true;
+  sendChoiceModal.classList.remove("show");
+  checkoutModal.classList.remove("show");
+  document.getElementById("copyOrderFeedback").textContent="Carrinho guardado e esvaziado com sucesso!";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function buildOrderMessage(data){
   const lines=cart.map(item=>{
-    const p=products.find(product=>product.id===item.id);
+    const p=products.find(product=>Number(product.id)===Number(item.id));
     if(!p) return "";
     const price=getItemPrice(p,item), unit=getItemUnit(p,item), detail=getItemDescription(p,item);
     return price == null ? `- ${p.name} (${detail} / ${unit}) | Quantidade: ${item.qty} | Preço a confirmar` : `- ${p.name} (${detail} / ${unit}) | ${item.qty} x ${money(price)} = ${money(price*item.qty)}`;
@@ -227,7 +238,7 @@ async function sendPendingOrder(channel) {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Não foi possível enviar o pedido.");
       button.querySelector(".send-channel-copy small").textContent = `Pedido ${result.orderId} enviado com PDFs A4 e 58 mm.`;
-      clearCartAfterOrder();
+      document.getElementById("saveCartReturn").hidden = false;
       alert(`Pedido enviado para ${ORDER_RECEIVER_EMAIL}! Os PDFs A4 e 58 mm estão anexados para impressão.`);
     } catch (error) {
       button.querySelector(".send-channel-copy small").textContent = "Não foi possível enviar automaticamente. Tente novamente.";
@@ -241,8 +252,8 @@ async function sendPendingOrder(channel) {
   if (channel === "instagram") {
     try {
       await copyOrderMessage(body);
-      document.getElementById("copyOrderFeedback").textContent = "Pedido copiado! Cole na conversa do Instagram e envie. Depois, confirme abaixo para esvaziar o carrinho.";
-      document.getElementById("confirmInstagramSent").hidden = false;
+      document.getElementById("copyOrderFeedback").textContent = "Pedido copiado! Cole na conversa do Instagram e envie. Depois, clique em Guardar carrinho e voltar ao site.";
+      document.getElementById("saveCartReturn").hidden = false;
       window.open("https://www.instagram.com/comprae_shopper/?hl=pt-br", "_blank", "noopener,noreferrer");
     } catch (error) {
       alert("Não foi possível copiar o pedido automaticamente. Use o botão Copiar pedido e tente novamente.");
@@ -271,7 +282,7 @@ document.getElementById("copyOrderButton").addEventListener("click", async () =>
 });
 document.getElementById("sendByEmail").addEventListener("click", () => sendPendingOrder("email"));
 document.getElementById("sendByInstagram").addEventListener("click", () => sendPendingOrder("instagram"));
-document.getElementById("confirmInstagramSent").addEventListener("click", () => { clearCartAfterOrder(); document.getElementById("confirmInstagramSent").hidden = true; });
+document.getElementById("saveCartReturn").addEventListener("click", clearCartAfterOrder);
 document.getElementById("closeSendChoice").addEventListener("click", () => {
   sendChoiceModal.classList.remove("show");
   checkoutModal.classList.add("show");
