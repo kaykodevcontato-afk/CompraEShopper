@@ -1,36 +1,40 @@
-# CompraÊ — Envio de pedidos pelo aplicativo de e-mail
+# CompraÊ — recebimento de pedidos e impressão térmica
 
-O destinatário dos pedidos está definido como **comprae.shopper@gmail.com**.
+Os pedidos por e-mail são enviados para **comprae.shopper@gmail.com**.
 
-## Como funciona
+## O que chega no e-mail
 
-O site usa um link `mailto:`. Quando o cliente preenche o checkout e clica em **Enviar pedido**, o navegador solicita a abertura do aplicativo de e-mail padrão do dispositivo (por exemplo, Gmail, Outlook ou Mail), com o destinatário, assunto e corpo da mensagem preenchidos.
+A integração envia o resumo do pedido e dois arquivos PDF anexados:
+- `Pedido_CE-XXXXXXXX_A4.pdf`: versão para conferência/arquivo.
+- `Pedido_CE-XXXXXXXX_58mm.pdf`: cupom dimensionado para bobina térmica de 58 mm.
 
-O corpo inclui:
-- Nome, WhatsApp e e-mail do cliente;
-- Endereço, número, bairro e referência;
-- Produtos, quantidades, preços e subtotal;
-- Forma de pagamento e observações.
+O PDF de 58 mm usa largura de página de 58 mm (164,4 pontos), margens laterais e quebra automática de linhas. Produtos sem preço cadastrado aparecem como **PREÇO A CONFIRMAR**.
 
-## Precisa configurar servidor?
+## Configuração necessária para envio automático
 
-Não. Para esse método simples, não é necessário Resend, Cloudflare Worker, API Key ou backend. Basta publicar os arquivos atualizados do site.
+A pasta `functions/api/order-email.js` é uma Cloudflare Pages Function. Ela **não é executada pelo GitHub Pages**. Para o envio automático com PDFs anexos, publique o projeto no Cloudflare Pages e configure:
 
-## Limitações importantes
+1. Crie uma conta no Resend e valide um domínio/remetente autorizado.
+2. No painel do Cloudflare Pages, abra o projeto e vá em **Settings → Variables and Secrets**.
+3. Cadastre `RESEND_API_KEY` com a chave secreta do Resend.
+4. Cadastre `EMAIL_FROM` com o remetente validado no Resend, por exemplo `CompraÊ <pedidos@seudominio.com>`.
+5. Opcionalmente, cadastre `ALLOWED_ORIGIN` com o domínio do site.
+6. Faça novo deploy incluindo a pasta `functions`.
+7. Teste um pedido real e confirme o recebimento dos dois PDFs.
 
-1. O `mailto:` apenas abre o aplicativo de e-mail. O cliente precisa conferir a mensagem e tocar em **Enviar**. O site não consegue confirmar se a mensagem foi efetivamente enviada ou recebida.
-2. O dispositivo precisa ter um aplicativo/serviço de e-mail configurado para tratar links de e-mail. Se não houver, o navegador pode não abrir nada ou pedir para escolher um aplicativo.
-3. O link de e-mail não anexa automaticamente arquivos PDF. Portanto, nesta versão, os formatos A4 e 58 mm não são anexados. Para envio automático com PDFs anexos, será necessário manter uma integração de servidor, como Cloudflare Worker + Resend.
-4. O carrinho não é apagado automaticamente ao abrir o e-mail. Isso evita perder o pedido antes de o cliente concluir o envio.
+O site chama a rota `/api/order-email`. No GitHub Pages puro, essa rota não existe; nesse caso o envio automático com anexos não funcionará. É necessário hospedar a aplicação no Cloudflare Pages (ou configurar um backend equivalente).
 
-## Teste
+## Impressão em impressora térmica 58 mm
 
-1. Publique a pasta do site no GitHub Pages.
-2. Abra o site em um computador com aplicativo de e-mail configurado e faça um pedido de teste.
-3. Repita em um celular com Gmail ou outro aplicativo de e-mail configurado.
-4. Confira se o destinatário `comprae.shopper@gmail.com`, o assunto e os dados do pedido aparecem corretamente.
-5. Toque em **Enviar** no aplicativo de e-mail e confirme o recebimento na caixa de entrada (e na pasta Spam, se necessário).
+1. Abra o anexo `Pedido_CE-XXXXXXXX_58mm.pdf` recebido no e-mail.
+2. Na janela de impressão, selecione a impressora térmica.
+3. Selecione papel/rolo de **58 mm** ou tamanho personalizado com largura de 58 mm.
+4. Use escala **100% / tamanho real** e margens mínimas ou nenhuma margem, conforme o driver.
+5. Desative cabeçalhos e rodapés do navegador/leitor de PDF, se aparecerem.
+6. Faça primeiro um teste para ajustar a densidade e o avanço do papel no driver da impressora.
 
+A impressão final também depende da configuração e do driver da impressora instalada no computador.
 
-## Editar produtos
-O catálogo fica no `index.html`, dentro do bloco `CATÁLOGO DE PRODUTOS — EDITE AQUI!`. Edite nome, foto, preço, peso, unidade e descrição diretamente nesse bloco. As imagens devem ficar em `assets/products/`.
+## Instagram
+
+O site não consegue enviar mensagens automaticamente pelo Instagram. O cliente copia o pedido, abre o perfil `@comprae_shopper`, cola a mensagem na conversa e toca em enviar.
