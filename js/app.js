@@ -90,7 +90,7 @@ function renderCart(){
     const p=products.find(p=>Number(p.id)===Number(item.id)); if(!p)return "";
     const price=getItemPrice(p,item), unit=getItemUnit(p,item), detail=getItemDescription(p,item);
     const optionKey=item.optionId || "default";
-    return `<div class="cart-line"><div class="cart-line-icon">${p.icon || "🛒"}</div><div><strong>${p.name}</strong><small>${detail} · ${price == null ? "Preço a confirmar" : `${money(price)} / ${unit}`}</small><div class="qty-controls"><button data-qty="${p.id}" data-option="${optionKey}" data-delta="-1">−</button><b>${item.qty}</b><button data-qty="${p.id}" data-option="${optionKey}" data-delta="1">+</button></div></div><strong class="cart-line-total">${price == null ? "A confirmar" : money(price*item.qty)}</strong></div>`;
+    return `<div class="cart-line"><div class="cart-line-icon">🛒</div><div><strong>${p.name}</strong><small>${detail} · ${price == null ? "Preço a confirmar" : `${money(price)} / ${unit}`}</small><div class="qty-controls"><button data-qty="${p.id}" data-option="${optionKey}" data-delta="-1">−</button><b>${item.qty}</b><button data-qty="${p.id}" data-option="${optionKey}" data-delta="1">+</button></div></div><strong class="cart-line-total">${price == null ? "A confirmar" : money(price*item.qty)}</strong></div>`;
   }).join("");
 }
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false")}
@@ -100,7 +100,6 @@ function clearCartAfterOrder(){
   saveCart();
   renderCart();
   pendingOrderData=null;
-  document.getElementById("confirmInstagramSent").hidden=true;
   document.getElementById("saveCartReturn").hidden=true;
   sendChoiceModal.classList.remove("show");
   checkoutModal.classList.remove("show");
