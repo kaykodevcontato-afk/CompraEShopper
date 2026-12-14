@@ -38,7 +38,7 @@ function renderProducts(){
     const shownPrice = options.length ? null : p.price;
     return `
     <article class="product-card">
-      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.icon || ""}</div>
+      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" data-preview="${p.image}" data-product-name="${p.name}" tabindex="0" role="button" aria-label="Ampliar foto de ${p.name}" title="Clique para ampliar a foto">` : p.icon || ""}</div>
       <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p>
         ${options.length ? `<label class="sale-option-label" for="sale-${p.id}">Como deseja comprar?</label><select class="sale-option-select" id="sale-${p.id}" data-sale-option="${p.id}" required><option value="" selected disabled>Selecione uma opção</option>${options.map(o=>`<option value="${o.id}">${o.label} — ${o.price == null ? "Consulte preço" : money(o.price)}</option>`).join("")}</select><small class="product-unit">Escolha uma modalidade para continuar.</small>` : `<small class="product-unit">${p.weight || ""}${p.unit ? ` · Venda por ${p.unit}` : ""}</small>`}
         <div class="product-bottom"><strong class="product-price">${shownPrice == null ? "Consulte" : money(shownPrice)}${options.length ? `<small> / ${firstOption.unit}</small>` : ""}</strong><button class="add-button" data-add="${p.id}" data-option="" ${options.length ? "disabled" : ""} aria-label="Adicionar ${p.name}" title="${options.length ? "Selecione como deseja comprar" : "Adicionar ao carrinho"}">+</button></div>
@@ -125,6 +125,48 @@ function buildOrderMessage(data){
     "Aguardar confirmação da equipe CompraÊ."
   ].join("\n");
 }
+
+// Visualização ampliada: clique/toque na foto para abrir em tamanho maior.
+const imageViewer = document.createElement("div");
+imageViewer.className = "image-viewer";
+imageViewer.id = "imageViewer";
+imageViewer.setAttribute("role", "dialog");
+imageViewer.setAttribute("aria-modal", "true");
+imageViewer.setAttribute("aria-label", "Foto ampliada do produto");
+imageViewer.innerHTML = `
+  <button class="image-viewer-close" type="button" aria-label="Fechar foto ampliada">&times;</button>
+  <figure class="image-viewer-figure">
+    <img class="image-viewer-photo" src="" alt="">
+    <figcaption class="image-viewer-caption"></figcaption>
+  </figure>`;
+document.body.appendChild(imageViewer);
+const viewerPhoto = imageViewer.querySelector(".image-viewer-photo");
+const viewerCaption = imageViewer.querySelector(".image-viewer-caption");
+function openImageViewer(image, name) {
+  viewerPhoto.src = image;
+  viewerPhoto.alt = name;
+  viewerCaption.textContent = name;
+  imageViewer.classList.add("show");
+  document.body.classList.add("image-viewer-open");
+  imageViewer.querySelector(".image-viewer-close").focus();
+}
+function closeImageViewer() {
+  imageViewer.classList.remove("show");
+  document.body.classList.remove("image-viewer-open");
+  viewerPhoto.src = "";
+}
+productGrid.addEventListener("click", e => {
+  const photo = e.target.closest("img[data-preview]");
+  if (photo) openImageViewer(photo.dataset.preview, photo.dataset.productName);
+});
+productGrid.addEventListener("keydown", e => {
+  const photo = e.target.closest("img[data-preview]");
+  if (photo && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openImageViewer(photo.dataset.preview, photo.dataset.productName); }
+});
+imageViewer.addEventListener("click", e => {
+  if (e.target === imageViewer || e.target.closest(".image-viewer-close")) closeImageViewer();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && imageViewer.classList.contains("show")) closeImageViewer(); });
 
 productGrid.addEventListener("change",e=>{const select=e.target.closest("[data-sale-option]");if(!select)return;const p=products.find(product=>product.id===Number(select.dataset.saleOption));const option=p.salesOptions.find(o=>o.id===select.value);const card=select.closest(".product-info");const button=card.querySelector("[data-add]");if(!option){button.disabled=true;button.dataset.option="";return;}card.querySelector(".product-unit").textContent=option.detail || option.label;card.querySelector(".product-price").innerHTML=`${option.price == null ? "Consulte" : money(option.price)}<small> / ${option.unit}</small>`;button.dataset.option=option.id;button.disabled=false;button.title="Adicionar ao carrinho";});
 productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn && !btn.disabled){addToCart(Number(btn.dataset.add),btn.dataset.option || "");btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}});
