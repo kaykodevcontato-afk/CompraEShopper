@@ -1,55 +1,38 @@
-COMPRAÊ — SITE ATUALIZADO
+COMPRAÊ — ESCOLHA DA MODALIDADE PELO CLIENTE
 
-COMO EDITAR OS PRODUTOS
-1. Abra o arquivo index.html.
-2. Procure o bloco CATÁLOGO DE PRODUTOS — EDITE AQUI!
-3. Cada produto possui estes campos:
-   - name: nome exibido no site
-   - image: caminho da foto dentro de assets/products/
-   - price: preço em reais (ex.: 5.99). Use null para preço a confirmar.
-   - weight: peso ou volume (ex.: 1 kg, 500 g, 1 L, 1 maço)
-   - unit: unidade de venda (ex.: kg, unidade, pacote, maço)
-   - description: descrição curta
-   - salesOptions: opções de venda com preço individual (quando o produto puder ser vendido de mais de uma forma).
+ATUALIZAÇÃO
+- Produtos com salesOptions agora exibem um seletor sem opção pré-selecionada.
+- O cliente precisa escolher a modalidade antes de adicionar ao carrinho.
+- O botão de adicionar começa desativado e só é liberado após a escolha.
+- Cada modalidade mantém seu próprio preço, unidade e descrição.
+- Carrinho e pedido identificam a opção selecionada.
+- Produtos sem salesOptions continuam sendo adicionados normalmente.
 
-EXEMPLO: BANANA-PRATA
-A banana possui três opções: Por Kg, Por unidade e Por dúzia (12 bananas).
-Para editar os preços, no index.html procure o produto Banana-prata e altere o campo price de cada opção dentro de salesOptions. Use null enquanto o preço não estiver definido.
+COMO CADASTRAR OPÇÕES NO index.html
+Dentro do bloco JSON da categoria, inclua salesOptions no produto:
 
-Exemplo de opção: {"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"}
-4. Para trocar a foto, coloque a nova imagem em assets/products/ e atualize o campo image.
-5. Salve o index.html e publique os arquivos no GitHub Pages.
+"salesOptions": [
+  {"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"},
+  {"id":"unidade","label":"Por unidade","unit":"unidade","price":1.50,"detail":"1 unidade"},
+  {"id":"duzia","label":"Por dúzia (12)","unit":"dúzia","price":15.00,"detail":"12 unidades"}
+]
 
-FARMÁCIA
-A categoria Farmácia está marcada como EM BREVE e não abre o catálogo por enquanto.
+Para melancia, por exemplo:
+"salesOptions": [
+  {"id":"metade","label":"Metade","unit":"metade","price":8.50,"detail":"1/2 melancia"},
+  {"id":"inteira","label":"Inteira","unit":"unidade","price":16.00,"detail":"1 melancia inteira"}
+]
 
-IMPORTANTE
-Os preços atuais são demonstrativos. Confira e atualize os valores antes de publicar a loja.
-O fluxo de pedido por e-mail continua usando mailto:; o cliente precisa tocar em Enviar no aplicativo de e-mail.
+Altere os preços para os valores reais da loja. Não use preços de exemplo sem conferir.
+
+PUBLICAÇÃO
+Extraia o ZIP e substitua os arquivos do projeto no GitHub Pages, mantendo a estrutura de pastas.
 
 
-OPÇÕES DE VENDA POR PRODUTO
-Use o campo salesOptions quando um produto puder ser vendido de formas diferentes.
-Cada opção tem preço próprio e aparece em um seletor no cartão do produto.
-
-Exemplos que você pode cadastrar:
-- Banana: por Kg, por unidade ou por dúzia (12 bananas).
-- Melancia: metade ou unidade inteira.
-- Outros produtos: Kg ou unidade; pacote ou unidade; bandeja ou unidade.
-
-MODELO DE MELANCIA (copie para dentro do catálogo e ajuste os preços):
-{
-  "id": 13,
-  "name": "Melancia",
-  "description": "Escolha a quantidade",
-  "category": "Frutas e Hortifruti",
-  "image": "assets/products/melancia.webp",
-  "salesOptions": [
-    {"id": "metade", "label": "Metade da melancia", "unit": "metade", "price": null, "detail": "1/2 melancia"},
-    {"id": "inteira", "label": "Melancia inteira", "unit": "unidade", "price": null, "detail": "1 melancia inteira"}
-  ]
-}
-
-Altere null pelo preço em reais (por exemplo, 8.50). Para produtos com salesOptions,
-não coloque um preço geral: informe o preço em cada opção. O cliente escolhe no site;
-a opção escolhida aparece no carrinho e na mensagem do pedido por e-mail.
+SEJA PARCEIRO
+- O menu "Seja parceiro" leva à seção de apresentação dos planos.
+- Lojas podem clicar em "Quero ser parceiro" para abrir um e-mail preenchido.
+- E-mail de contato: comprae.shopper@gmail.com
+- Planos apresentados: Vitrine, Destaque e Parceiro+.
+- Os valores são sob consulta; condições e disponibilidade devem ser negociadas.
+- Para alterar o e-mail, procure por "comprae.shopper@gmail.com" no index.html.

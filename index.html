@@ -23,6 +23,7 @@
       <a href="#inicio">Categorias</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#produtos">Produtos</a>
+      <a href="#seja-parceiro">Seja parceiro</a>
     </nav>
     <button class="cart-button" id="openCart" aria-label="Abrir carrinho">
       <span class="cart-icon">🛒</span> Carrinho <b id="cartCount">0</b>
@@ -68,6 +69,57 @@
         <article class="step-card"><span class="step-number">02</span><div class="step-icon">📝</div><h3>Finalize seu pedido</h3><p>Informe seus dados e confira os produtos e valores antes de enviar.</p></article>
         <article class="step-card"><span class="step-number">03</span><div class="step-icon">🛵</div><h3>Receba suas compras</h3><p>A equipe confirma os detalhes e combina a entrega com você.</p></article>
       </div>
+    </section>
+
+
+    <!-- SEÇÃO SEJA PARCEIRO: planos comerciais e contato por e-mail -->
+    <section class="partner-section section-wrap" id="seja-parceiro">
+      <div class="partner-intro">
+        <span class="eyebrow">CRESÇA COM A COMPRAÊ</span>
+        <h2>Sua loja também pode fazer parte do CompraÊ!</h2>
+        <p>Apresente seus produtos para novos clientes, receba oportunidades de pedidos e tenha mais visibilidade na vitrine digital de Arcoverde.</p>
+        <a class="button button-primary" href="mailto:comprae.shopper@gmail.com?subject=Quero%20ser%20parceiro%20do%20Compra%C3%8A&body=Ol%C3%A1%2C%20equipe%20Compra%C3%8A!%0A%0Tenho%20interesse%20em%20cadastrar%20minha%20loja%20e%20oferecer%20meus%20produtos%20no%20site.%0A%0ANome%20da%20loja:%0ARespons%C3%A1vel:%0ATelefone%2FWhatsApp:%0ACategoria%20dos%20produtos:%0ACidade:%0A%0AGostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20os%20planos%20mensais.%0A%0AObrigado(a)!">
+          Quero ser parceiro <span>→</span>
+        </a>
+        <small>Contato: comprae.shopper@gmail.com</small>
+      </div>
+      <div class="partner-plans">
+        <article class="partner-plan">
+          <span class="plan-label">PRESENÇA NA VITRINE</span>
+          <h3>Plano Vitrine</h3>
+          <p class="plan-description">Para lojas que querem começar a oferecer seus produtos no CompraÊ.</p>
+          <ul>
+            <li>Cadastro da loja e informações comerciais</li>
+            <li>Exibição de produtos por categoria</li>
+            <li>Contato para oportunidades de pedidos</li>
+          </ul>
+          <strong class="plan-price">Mensalidade sob consulta</strong>
+        </article>
+        <article class="partner-plan featured-plan">
+          <span class="plan-highlight">MAIS VISIBILIDADE</span>
+          <span class="plan-label">MAIOR DESTAQUE</span>
+          <h3>Plano Destaque</h3>
+          <p class="plan-description">Para lojas que desejam chamar mais atenção na página inicial.</p>
+          <ul>
+            <li>Todos os benefícios do Plano Vitrine</li>
+            <li>Produtos selecionados em área de destaque</li>
+            <li>Maior evidência visual na vitrine</li>
+          </ul>
+          <strong class="plan-price">Mensalidade sob consulta</strong>
+        </article>
+        <article class="partner-plan">
+          <span class="plan-label">PRESENÇA AMPLIADA</span>
+          <h3>Plano Parceiro+</h3>
+          <p class="plan-description">Uma opção para lojas que buscam mais espaço de divulgação.</p>
+          <ul>
+            <li>Benefícios dos planos anteriores</li>
+            <li>Espaço promocional conforme disponibilidade</li>
+            <li>Possibilidade de campanhas sazonais</li>
+          </ul>
+          <strong class="plan-price">Mensalidade sob consulta</strong>
+        </article>
+      </div>
+      <p class="partner-disclaimer">Planos, valores, disponibilidade de destaque e condições comerciais serão apresentados pela equipe CompraÊ após o contato. O envio do e-mail não confirma contratação.</p>
     </section>
 
     <section class="cta-section">
@@ -139,22 +191,189 @@
        Não use price no produto quando ele tiver salesOptions: os preços ficam
        dentro de cada opção. O seletor, carrinho e e-mail usam a opção escolhida.
   -->
-  <script type="application/json" id="productCatalog">
-  [
-    {"id":1,"name":"Arroz tipo 1","description":"Pacote tradicional","price":28.90,"weight":"5 kg","unit":"pacote","category":"Mercado","icon":"🍚"},
-    {"id":2,"name":"Leite integral","description":"Leite longa vida","price":6.49,"weight":"1 L","unit":"caixa","category":"Mercado","icon":"🥛"},
-    {"id":3,"name":"Café torrado","description":"Para seu dia começar bem","price":14.90,"weight":"250 g","unit":"pacote","category":"Mercado","icon":"☕"},
-    {"id":4,"name":"Sabonete","description":"Higiene e cuidado diário","price":3.99,"weight":"90 g","unit":"unidade","category":"Farmácia","icon":"🧼"},
-    {"id":5,"name":"Creme dental","description":"Higiene bucal","price":7.50,"weight":"90 g","unit":"unidade","category":"Farmácia","icon":"🪥"},
-    {"id":6,"name":"Ração para cães","description":"Alimento para seu melhor amigo","price":18.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐶"},
-    {"id":7,"name":"Ração para gatos","description":"Nutrição para seu gatinho","price":21.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐱"},
-    {"id":8,"name":"Banana-prata","description":"Escolha como deseja comprar","weight":"Venda por peso ou quantidade","category":"Frutas e Hortifruti","image":"assets/products/banana-prata.webp","salesOptions":[{"id":"kg","label":"Por Kg","unit":"kg","price":5.99,"detail":"1 kg"},{"id":"unidade","label":"Por unidade","unit":"unidade","price":null,"detail":"1 banana"},{"id":"duzia","label":"Por dúzia (12) ","unit":"dúzia","price":null,"detail":"12 bananas"}]},
-    {"id":9,"name":"Maçã nacional","description":"Fruta fresca","price":9.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/maca-nacional.webp"},
-    {"id":10,"name":"Tomate fresco","description":"Ideal para suas receitas","price":7.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/tomate-fresco.webp"},
-    {"id":11,"name":"Coentro fresco","description":"Tempero fresco","price":null,"weight":"1 maço","unit":"maço","category":"Frutas e Hortifruti","image":"assets/products/coentro-fresco.webp"},
-    {"id":12,"name":"Laranja-pera","description":"Fruta cítrica selecionada","price":null,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/laranja-pera.webp"}
-  ]
+    <!-- ============================================================
+       CADASTRO DE PRODUTOS POR CATEGORIA — EDITE NESTAS SEÇÕES
+       Cada categoria tem seu próprio bloco JSON logo abaixo.
+       Para cadastrar: copie um objeto de produto e altere os campos.
+       Campos comuns:
+         id          = número único do produto
+         name        = nome que aparece na loja
+         description = descrição curta
+         price       = preço (use null para "Consulte")
+         weight      = peso/volume apresentado
+         unit        = unidade de venda
+         image       = caminho da foto dentro de assets/products/
+         category    = nome exato da categoria
+         salesOptions= opções escolhidas pelo CLIENTE, com preço próprio
+       Em salesOptions, cada opção usa id, label, unit, price e detail.
+       Ex.: Kg, unidade, dúzia, metade/inteira, pacote/bandeja.
+       Farmácia permanece indisponível ao público enquanto estiver "Em breve".
+       ============================================================ -->
+  <!-- ===== PRODUTOS DA CATEGORIA MERCADO ===== -->
+  <script type="application/json" id="products-mercado">
+[
+    {
+        "id": 1,
+        "name": "Arroz tipo 1",
+        "description": "Pacote tradicional",
+        "price": 28.9,
+        "weight": "5 kg",
+        "unit": "pacote",
+        "category": "Mercado",
+        "icon": "🍚"
+    },
+    {
+        "id": 2,
+        "name": "Leite integral",
+        "description": "Leite longa vida",
+        "price": 6.49,
+        "weight": "1 L",
+        "unit": "caixa",
+        "category": "Mercado",
+        "icon": "🥛"
+    },
+    {
+        "id": 3,
+        "name": "Café torrado",
+        "description": "Para seu dia começar bem",
+        "price": 14.9,
+        "weight": "250 g",
+        "unit": "pacote",
+        "category": "Mercado",
+        "icon": "☕"
+    }
+]
   </script>
+
+  <!-- ===== FARMÁCIA — EM BREVE (cadastro reservado; categoria não disponível na loja) ===== -->
+  <script type="application/json" id="products-farmacia">
+[
+    {
+        "id": 4,
+        "name": "Sabonete",
+        "description": "Higiene e cuidado diário",
+        "price": 3.99,
+        "weight": "90 g",
+        "unit": "unidade",
+        "category": "Farmácia",
+        "icon": "🧼"
+    },
+    {
+        "id": 5,
+        "name": "Creme dental",
+        "description": "Higiene bucal",
+        "price": 7.5,
+        "weight": "90 g",
+        "unit": "unidade",
+        "category": "Farmácia",
+        "icon": "🪥"
+    }
+]
+  </script>
+
+  <!-- ===== PRODUTOS DA CATEGORIA PET SHOP ===== -->
+  <script type="application/json" id="products-pet-shop">
+[
+    {
+        "id": 6,
+        "name": "Ração para cães",
+        "description": "Alimento para seu melhor amigo",
+        "price": 18.9,
+        "weight": "1 kg",
+        "unit": "pacote",
+        "category": "Pet Shop",
+        "icon": "🐶"
+    },
+    {
+        "id": 7,
+        "name": "Ração para gatos",
+        "description": "Nutrição para seu gatinho",
+        "price": 21.9,
+        "weight": "1 kg",
+        "unit": "pacote",
+        "category": "Pet Shop",
+        "icon": "🐱"
+    }
+]
+  </script>
+
+  <!-- ===== PRODUTOS DA CATEGORIA FRUTAS E HORTIFRUTI ===== -->
+  <script type="application/json" id="products-frutas-hortifruti">
+[
+    {
+        "id": 8,
+        "name": "Banana-prata",
+        "description": "Escolha como deseja comprar",
+        "weight": "Venda por peso ou quantidade",
+        "category": "Frutas e Hortifruti",
+        "image": "assets/products/banana-prata.webp",
+        "salesOptions": [
+            {
+                "id": "kg",
+                "label": "Por Kg",
+                "unit": "kg",
+                "price": 5.99,
+                "detail": "1 kg"
+            },
+            {
+                "id": "unidade",
+                "label": "Por unidade",
+                "unit": "unidade",
+                "price": null,
+                "detail": "1 banana"
+            },
+            {
+                "id": "duzia",
+                "label": "Por dúzia (12) ",
+                "unit": "dúzia",
+                "price": null,
+                "detail": "12 bananas"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "name": "Maçã nacional",
+        "description": "Fruta fresca",
+        "price": 9.9,
+        "weight": "1 kg",
+        "unit": "kg",
+        "category": "Frutas e Hortifruti",
+        "image": "assets/products/maca-nacional.webp"
+    },
+    {
+        "id": 10,
+        "name": "Tomate fresco",
+        "description": "Ideal para suas receitas",
+        "price": 7.9,
+        "weight": "1 kg",
+        "unit": "kg",
+        "category": "Frutas e Hortifruti",
+        "image": "assets/products/tomate-fresco.webp"
+    },
+    {
+        "id": 11,
+        "name": "Coentro fresco",
+        "description": "Tempero fresco",
+        "price": null,
+        "weight": "1 maço",
+        "unit": "maço",
+        "category": "Frutas e Hortifruti",
+        "image": "assets/products/coentro-fresco.webp"
+    },
+    {
+        "id": 12,
+        "name": "Laranja-pera",
+        "description": "Fruta cítrica selecionada",
+        "price": null,
+        "weight": "1 kg",
+        "unit": "kg",
+        "category": "Frutas e Hortifruti",
+        "image": "assets/products/laranja-pera.webp"
+    }
+]
+  </script>
+
 
   <script src="js/app.js"></script>
 </body>

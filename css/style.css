@@ -336,3 +336,32 @@ body{background:#fff;color:var(--ink)}
 @media(max-width:340px){
   .product-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Seletor de modalidade: o cliente precisa escolher antes de adicionar */
+.sale-option-label{display:block;font-size:11px;font-weight:900;color:var(--navy);margin:10px 0 6px}
+.sale-option-select{display:block;width:100%;min-width:0;padding:9px 28px 9px 10px;border:1px solid #dce7f1;border-radius:9px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;outline:none}
+.sale-option-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0875bb18}
+.add-button:disabled{opacity:.38;cursor:not-allowed;background:#e8edf2;color:#718096}
+
+
+/* SEJA PARCEIRO — apresentação dos planos comerciais */
+.partner-section{padding-top:72px;padding-bottom:76px}
+.partner-intro{max-width:760px;margin:0 auto 34px;text-align:center}
+.partner-intro h2{margin:10px 0 12px;color:var(--navy);font-size:clamp(27px,4vw,40px);line-height:1.15}
+.partner-intro p{max-width:680px;margin:0 auto 20px;color:var(--muted);line-height:1.7}
+.partner-intro .button{display:inline-flex}
+.partner-intro small{display:block;margin-top:12px;color:#7c8b9b;font-size:12px}
+.partner-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.partner-plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:24px 22px;border:1px solid #e1eaf2;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(13,55,94,.06)}
+.partner-plan h3{margin:9px 0;color:var(--navy);font-size:22px}
+.plan-label{color:#71849a;font-size:10px;font-weight:900;letter-spacing:.1em}
+.plan-description{min-height:62px;color:var(--muted);font-size:13px;line-height:1.55}
+.partner-plan ul{display:grid;gap:10px;margin:14px 0 22px;padding:0;list-style:none}
+.partner-plan li{position:relative;padding-left:22px;color:#43556a;font-size:13px;line-height:1.45}
+.partner-plan li:before{content:"✓";position:absolute;left:0;color:#15976c;font-weight:900}
+.plan-price{margin-top:auto;color:var(--blue);font-size:14px}
+.featured-plan{border:2px solid #1684c7;box-shadow:0 14px 32px rgba(8,103,170,.12);transform:translateY(-7px)}
+.plan-highlight{position:absolute;top:-12px;right:18px;padding:5px 10px;border-radius:20px;background:#0875bb;color:#fff;font-size:9px;font-weight:900;letter-spacing:.06em}
+.partner-disclaimer{max-width:850px;margin:24px auto 0;color:#8492a2;font-size:11px;line-height:1.55;text-align:center}
+@media(max-width:850px){.partner-plans{grid-template-columns:1fr 1fr}.featured-plan{transform:none}}
+@media(max-width:580px){.partner-section{padding-top:52px;padding-bottom:54px}.partner-plans{grid-template-columns:1fr;gap:14px}.partner-plan{padding:21px 18px}.plan-description{min-height:0}.plan-highlight{right:14px}}
