@@ -38,7 +38,7 @@ function renderProducts(){
     const shownPrice = options.length ? null : p.price;
     return `
     <article class="product-card">
-      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" data-preview="${p.image}" data-product-name="${p.name}" tabindex="0" role="button" aria-label="Ampliar foto de ${p.name}" title="Clique para ampliar a foto">` : p.icon || ""}</div>
+      <div class="product-visual"><span class="product-category">${p.category}</span>${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.icon || ""}</div>
       <div class="product-info"><h3>${p.name}</h3><p>${p.description}</p>
         ${options.length ? `<label class="sale-option-label" for="sale-${p.id}">Como deseja comprar?</label><select class="sale-option-select" id="sale-${p.id}" data-sale-option="${p.id}" required><option value="" selected disabled>Selecione uma opção</option>${options.map(o=>`<option value="${o.id}">${o.label} — ${o.price == null ? "Consulte preço" : money(o.price)}</option>`).join("")}</select><small class="product-unit">Escolha uma modalidade para continuar.</small>` : `<small class="product-unit">${p.weight || ""}${p.unit ? ` · Venda por ${p.unit}` : ""}</small>`}
         <div class="product-bottom"><strong class="product-price">${shownPrice == null ? "Consulte" : money(shownPrice)}${options.length ? `<small> / ${firstOption.unit}</small>` : ""}</strong><button class="add-button" data-add="${p.id}" data-option="" ${options.length ? "disabled" : ""} aria-label="Adicionar ${p.name}" title="${options.length ? "Selecione como deseja comprar" : "Adicionar ao carrinho"}">+</button></div>
@@ -126,48 +126,6 @@ function buildOrderMessage(data){
   ].join("\n");
 }
 
-// Visualização ampliada: clique/toque na foto para abrir em tamanho maior.
-const imageViewer = document.createElement("div");
-imageViewer.className = "image-viewer";
-imageViewer.id = "imageViewer";
-imageViewer.setAttribute("role", "dialog");
-imageViewer.setAttribute("aria-modal", "true");
-imageViewer.setAttribute("aria-label", "Foto ampliada do produto");
-imageViewer.innerHTML = `
-  <button class="image-viewer-close" type="button" aria-label="Fechar foto ampliada">&times;</button>
-  <figure class="image-viewer-figure">
-    <img class="image-viewer-photo" src="" alt="">
-    <figcaption class="image-viewer-caption"></figcaption>
-  </figure>`;
-document.body.appendChild(imageViewer);
-const viewerPhoto = imageViewer.querySelector(".image-viewer-photo");
-const viewerCaption = imageViewer.querySelector(".image-viewer-caption");
-function openImageViewer(image, name) {
-  viewerPhoto.src = image;
-  viewerPhoto.alt = name;
-  viewerCaption.textContent = name;
-  imageViewer.classList.add("show");
-  document.body.classList.add("image-viewer-open");
-  imageViewer.querySelector(".image-viewer-close").focus();
-}
-function closeImageViewer() {
-  imageViewer.classList.remove("show");
-  document.body.classList.remove("image-viewer-open");
-  viewerPhoto.src = "";
-}
-productGrid.addEventListener("click", e => {
-  const photo = e.target.closest("img[data-preview]");
-  if (photo) openImageViewer(photo.dataset.preview, photo.dataset.productName);
-});
-productGrid.addEventListener("keydown", e => {
-  const photo = e.target.closest("img[data-preview]");
-  if (photo && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openImageViewer(photo.dataset.preview, photo.dataset.productName); }
-});
-imageViewer.addEventListener("click", e => {
-  if (e.target === imageViewer || e.target.closest(".image-viewer-close")) closeImageViewer();
-});
-document.addEventListener("keydown", e => { if (e.key === "Escape" && imageViewer.classList.contains("show")) closeImageViewer(); });
-
 productGrid.addEventListener("change",e=>{const select=e.target.closest("[data-sale-option]");if(!select)return;const p=products.find(product=>product.id===Number(select.dataset.saleOption));const option=p.salesOptions.find(o=>o.id===select.value);const card=select.closest(".product-info");const button=card.querySelector("[data-add]");if(!option){button.disabled=true;button.dataset.option="";return;}card.querySelector(".product-unit").textContent=option.detail || option.label;card.querySelector(".product-price").innerHTML=`${option.price == null ? "Consulte" : money(option.price)}<small> / ${option.unit}</small>`;button.dataset.option=option.id;button.disabled=false;button.title="Adicionar ao carrinho";});
 productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn && !btn.disabled){addToCart(Number(btn.dataset.add),btn.dataset.option || "");btn.textContent="✓";setTimeout(()=>btn.textContent="+",700)}});
 document.getElementById("filterRow").addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()});
@@ -180,7 +138,34 @@ document.getElementById("cartOverlay").addEventListener("click",closeCart);
 document.getElementById("checkoutButton").addEventListener("click",()=>{closeCart();document.getElementById("checkoutModal").classList.add("show")});
 document.getElementById("closeCheckout").addEventListener("click",()=>document.getElementById("checkoutModal").classList.remove("show"));
 document.getElementById("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")e.currentTarget.classList.remove("show")});
-document.getElementById("checkoutForm").addEventListener("submit",e=>{
+async function copyOrderMessage(message){
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(message);
+    return true;
+  }
+  const helper=document.createElement("textarea");
+  helper.value=message;
+  helper.setAttribute("readonly","");
+  helper.style.position="fixed";
+  helper.style.opacity="0";
+  document.body.appendChild(helper);
+  helper.select();
+  const copied=document.execCommand("copy");
+  helper.remove();
+  if(!copied) throw new Error("Não foi possível copiar o pedido.");
+  return true;
+}
+
+document.getElementById("orderChannel").addEventListener("change",e=>{
+  const help=document.getElementById("channelHelp");
+  help.textContent=e.target.value==="instagram"
+    ? "O pedido será copiado. Depois, abra o Instagram e cole a mensagem na conversa da CompraÊ."
+    : e.target.value==="email"
+      ? "Seu aplicativo de e-mail será aberto com o pedido preenchido. Confira e toque em Enviar."
+      : "Escolha e confirme uma das formas de envio acima.";
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
   e.preventDefault();
   if(!cart.length) return;
 
@@ -190,13 +175,24 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{
   const data=Object.fromEntries(new FormData(form).entries());
   const subject=`Novo pedido CompraÊ — ${data.nome}`;
   const body=buildOrderMessage(data);
-  const mailto=`mailto:${ORDER_RECEIVER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  // Abre o aplicativo de e-mail padrão do computador ou celular.
-  // O cliente ainda precisa conferir e tocar em Enviar no aplicativo.
-  window.location.href=mailto;
+  if(data.canalEnvio==="email"){
+    const mailto=`mailto:${ORDER_RECEIVER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href=mailto;
+    alert("Seu aplicativo de e-mail será aberto com o pedido preenchido. Confira a mensagem e toque em Enviar para encaminhá-la à CompraÊ.");
+    return;
+  }
 
-  alert("Seu aplicativo de e-mail será aberto com o pedido preenchido. Confira a mensagem e toque em Enviar para encaminhá-la à CompraÊ.");
+  if(data.canalEnvio==="instagram"){
+    // Abre o perfil durante o clique do usuário para evitar bloqueio de pop-up.
+    window.open("https://www.instagram.com/comprae_shopper/?hl=pt-br","_blank","noopener,noreferrer");
+    try{
+      await copyOrderMessage(body);
+      alert("Pedido copiado! No Instagram, abra a conversa com @comprae_shopper, cole a mensagem e toque em Enviar.");
+    }catch(error){
+      alert("O Instagram foi aberto, mas não foi possível copiar automaticamente. Volte ao site e tente novamente ou copie os dados do pedido manualmente.");
+    }
+  }
 });
 document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.getElementById("mainNav");const open=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(open))});
 document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));

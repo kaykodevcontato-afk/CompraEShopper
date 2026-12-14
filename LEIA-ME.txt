@@ -35,17 +35,8 @@ ATUALIZAÇÃO DE PRODUTOS (14/12/2026)
 - Imagens dos produtos em assets/products/.
 
 
-ORGANIZAÇÃO DAS FOTOS (14/12/2026)
-- assets/products/mercado/: arroz, feijão, leite e cafés.
-- assets/products/pet-shop/: rações para cães e gatos.
-- assets/products/frutas-hortifruti/: frutas, verduras e hortaliças.
-- assets/logo/: identidade visual oficial da CompraÊ.
-
-Ao adicionar uma foto, salve-a na pasta da categoria correspondente e informe no campo image do produto o caminho completo, por exemplo: assets/products/mercado/arroz-cacarola-parboilizado-1kg.webp.
-
-
-ATUALIZAÇÃO DE CAFÉS E LIMPEZA DO CATÁLOGO (14/12/2026)
-- Adicionados Café Ouro Verde 250 g, Café solúvel Nordestino 40 g e Café solúvel Pretinho 40 g, todos com suas fotos.
-- Removidos produtos demonstrativos sem foto, sem deixar cards com imagens ausentes.
-- Farmácia permanece EM BREVE e sem produtos exibidos.
-- Catálogo público contém somente produtos com imagem cadastrada e arquivo presente em assets/products/.
+ENVIO DOS PEDIDOS
+No fechamento da compra, o cliente pode escolher entre E-mail e Instagram Direct.
+- E-mail: abre o aplicativo de e-mail com o pedido preenchido para comp rae.shopper@gmail.com.
+- Instagram: copia o resumo do pedido e abre https://www.instagram.com/comprae_shopper/. O cliente deve colar a mensagem na conversa e tocar em Enviar.
+O site não envia mensagens automaticamente pelo Instagram.

@@ -145,7 +145,7 @@
     <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
       <button class="close-button modal-close" id="closeCheckout" aria-label="Fechar">×</button>
       <span class="eyebrow">SÓ MAIS UM PASSO</span><h2 id="checkoutTitle">Finalizar pedido</h2>
-      <p class="muted">Preencha seus dados para enviar o pedido à equipe CompraÊ por e-mail.</p>
+      <p class="muted">Preencha seus dados e escolha como deseja enviar seu pedido: por e-mail ou pelo Instagram Direct.</p>
       <form id="checkoutForm">
         <div class="form-grid">
           <label>Nome completo<input name="nome" required placeholder="Seu nome"></label>
@@ -157,11 +157,12 @@
           <label class="span-two">Ponto de referência<input name="referencia" placeholder="Próximo a..."></label>
           <label class="span-two">Observações<textarea name="observacoes" rows="3" placeholder="Alguma orientação para seu pedido?"></textarea></label>
           <label class="span-two">Forma de pagamento<select name="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega (consultar)</option></select></label>
+          <label class="span-two">Como deseja enviar o pedido?<select name="canalEnvio" id="orderChannel" required><option value="">Selecione uma forma de envio</option><option value="email">E-mail</option><option value="instagram">Instagram Direct (@comprae_shopper)</option></select></label>
         </div>
         <div class="checkout-total"><span>Total dos produtos</span><strong id="checkoutTotal">R$ 0,00</strong></div>
         <p class="form-disclaimer">A taxa de entrega e a disponibilidade dos produtos serão confirmadas pela equipe antes da conclusão.</p>
         <button class="button button-primary full-button" type="submit">Enviar pedido <span>↗</span></button>
-        <p class="form-disclaimer">Ao clicar em Enviar pedido, seu aplicativo de e-mail será aberto com os dados preenchidos. Confira e toque em Enviar.</p>
+        <p class="form-disclaimer" id="channelHelp">Escolha e confirme uma das formas de envio acima.</p>
       </form>
     </section>
   </div>
@@ -212,8 +213,17 @@
   <!-- ===== PRODUTOS DA CATEGORIA MERCADO ===== -->
   <script type="application/json" id="products-mercado">
 
-
 [
+    {
+        "id": 1,
+        "name": "Arroz tipo 1",
+        "description": "Pacote tradicional",
+        "price": 28.9,
+        "weight": "5 kg",
+        "unit": "pacote",
+        "category": "Mercado",
+        "icon": "🍚"
+    },
     {
         "id": 2,
         "name": "Leite integral",
@@ -223,7 +233,17 @@
         "unit": "caixa",
         "category": "Mercado",
         "icon": "🥛",
-        "image": "assets/products/mercado/leite-integral-betania-1l.webp"
+        "image": "assets/products/leite-integral-betania-1l.webp"
+    },
+    {
+        "id": 3,
+        "name": "Café torrado",
+        "description": "Para seu dia começar bem",
+        "price": 14.9,
+        "weight": "250 g",
+        "unit": "pacote",
+        "category": "Mercado",
+        "icon": "☕"
     },
     {
         "id": 13,
@@ -233,7 +253,7 @@
         "weight": "1 kg",
         "unit": "pacote",
         "category": "Mercado",
-        "image": "assets/products/mercado/arroz-cacarola-parboilizado-1kg.webp"
+        "image": "assets/products/arroz-cacarola-parboilizado-1kg.webp"
     },
     {
         "id": 14,
@@ -243,53 +263,40 @@
         "weight": "1 kg",
         "unit": "pacote",
         "category": "Mercado",
-        "image": "assets/products/mercado/feijao-carioca-kicaldo-1kg.webp"
-    },
-    {
-        "id": 16,
-        "name": "Café Ouro Verde",
-        "description": "Café torrado e moído",
-        "price": null,
-        "weight": "250 g",
-        "unit": "pacote",
-        "category": "Mercado",
-        "image": "assets/products/mercado/cafe-ouro-verde-250g.webp"
-    },
-    {
-        "id": 17,
-        "name": "Café solúvel Nordestino",
-        "description": "Café solúvel granulado — refil",
-        "price": null,
-        "weight": "40 g",
-        "unit": "pacote",
-        "category": "Mercado",
-        "image": "assets/products/mercado/cafe-soluvel-nordestino-40g-refil.webp"
-    },
-    {
-        "id": 18,
-        "name": "Café solúvel Pretinho",
-        "description": "Café solúvel granulado",
-        "price": null,
-        "weight": "40 g",
-        "unit": "pacote",
-        "category": "Mercado",
-        "image": "assets/products/mercado/cafe-soluvel-pretinho-40g.webp"
+        "image": "assets/products/feijao-carioca-kicaldo-1kg.webp"
     }
 ]
-  
   
   </script>
 
   <!-- ===== FARMÁCIA — EM BREVE (cadastro reservado; categoria não disponível na loja) ===== -->
   <script type="application/json" id="products-farmacia">
-
-[]
-  
+[
+    {
+        "id": 4,
+        "name": "Sabonete",
+        "description": "Higiene e cuidado diário",
+        "price": 3.99,
+        "weight": "90 g",
+        "unit": "unidade",
+        "category": "Farmácia",
+        "icon": "🧼"
+    },
+    {
+        "id": 5,
+        "name": "Creme dental",
+        "description": "Higiene bucal",
+        "price": 7.5,
+        "weight": "90 g",
+        "unit": "unidade",
+        "category": "Farmácia",
+        "icon": "🪥"
+    }
+]
   </script>
 
   <!-- ===== PRODUTOS DA CATEGORIA PET SHOP ===== -->
   <script type="application/json" id="products-pet-shop">
-
 
 [
     {
@@ -300,7 +307,7 @@
         "weight": "900 g",
         "unit": "pacote",
         "category": "Pet Shop",
-        "image": "assets/products/pet-shop/racao-champ-filhotes-carne-cereais-900g.webp"
+        "image": "assets/products/racao-champ-filhotes-carne-cereais-900g.webp"
     },
     {
         "id": 7,
@@ -310,7 +317,7 @@
         "weight": "850 g",
         "unit": "pacote",
         "category": "Pet Shop",
-        "image": "assets/products/pet-shop/racao-friskies-filhotes-frango-850g.webp"
+        "image": "assets/products/racao-friskies-filhotes-frango-850g.webp"
     },
     {
         "id": 15,
@@ -320,16 +327,14 @@
         "weight": "850 g",
         "unit": "pacote",
         "category": "Pet Shop",
-        "image": "assets/products/pet-shop/racao-friskies-mar-de-sabores-850g.webp"
+        "image": "assets/products/racao-friskies-mar-de-sabores-850g.webp"
     }
 ]
-  
   
   </script>
 
   <!-- ===== PRODUTOS DA CATEGORIA FRUTAS E HORTIFRUTI ===== -->
   <script type="application/json" id="products-frutas-hortifruti">
-
 [
     {
         "id": 8,
@@ -338,29 +343,11 @@
         "price": null,
         "weight": "Venda por peso ou quantidade",
         "category": "Frutas e Hortifruti",
-        "image": "assets/products/frutas-hortifruti/banana-prata.webp",
+        "image": "assets/products/banana-prata.webp",
         "salesOptions": [
-            {
-                "id": "kg",
-                "label": "Por Kg",
-                "unit": "kg",
-                "price": null,
-                "detail": "1 kg"
-            },
-            {
-                "id": "unidade",
-                "label": "Por unidade",
-                "unit": "unidade",
-                "price": null,
-                "detail": "1 banana"
-            },
-            {
-                "id": "duzia",
-                "label": "Por dúzia (12)",
-                "unit": "dúzia",
-                "price": null,
-                "detail": "12 bananas"
-            }
+            { "id": "kg", "label": "Por Kg", "unit": "kg", "price": null, "detail": "1 kg" },
+            { "id": "unidade", "label": "Por unidade", "unit": "unidade", "price": null, "detail": "1 banana" },
+            { "id": "duzia", "label": "Por dúzia (12)", "unit": "dúzia", "price": null, "detail": "12 bananas" }
         ]
     },
     {
@@ -370,22 +357,10 @@
         "price": null,
         "weight": "Venda por peso ou quantidade",
         "category": "Frutas e Hortifruti",
-        "image": "assets/products/frutas-hortifruti/maca-nacional.webp",
+        "image": "assets/products/maca-nacional.webp",
         "salesOptions": [
-            {
-                "id": "kg",
-                "label": "Por Kg",
-                "unit": "kg",
-                "price": null,
-                "detail": "1 kg"
-            },
-            {
-                "id": "unidade",
-                "label": "Por unidade",
-                "unit": "unidade",
-                "price": null,
-                "detail": "1 maçã nacional"
-            }
+            { "id": "kg", "label": "Por Kg", "unit": "kg", "price": null, "detail": "1 kg" },
+            { "id": "unidade", "label": "Por unidade", "unit": "unidade", "price": null, "detail": "1 maçã nacional" }
         ]
     },
     {
@@ -395,22 +370,10 @@
         "price": null,
         "weight": "Venda por peso ou quantidade",
         "category": "Frutas e Hortifruti",
-        "image": "assets/products/frutas-hortifruti/tomate-fresco.webp",
+        "image": "assets/products/tomate-fresco.webp",
         "salesOptions": [
-            {
-                "id": "kg",
-                "label": "Por Kg",
-                "unit": "kg",
-                "price": null,
-                "detail": "1 kg"
-            },
-            {
-                "id": "unidade",
-                "label": "Por unidade",
-                "unit": "unidade",
-                "price": null,
-                "detail": "1 tomate"
-            }
+            { "id": "kg", "label": "Por Kg", "unit": "kg", "price": null, "detail": "1 kg" },
+            { "id": "unidade", "label": "Por unidade", "unit": "unidade", "price": null, "detail": "1 tomate" }
         ]
     },
     {
@@ -421,7 +384,7 @@
         "weight": "1 maço",
         "unit": "maço",
         "category": "Frutas e Hortifruti",
-        "image": "assets/products/frutas-hortifruti/coentro-fresco.webp"
+        "image": "assets/products/coentro-fresco.webp"
     },
     {
         "id": 12,
@@ -430,33 +393,14 @@
         "price": null,
         "weight": "Venda por peso ou quantidade",
         "category": "Frutas e Hortifruti",
-        "image": "assets/products/frutas-hortifruti/laranja-pera.webp",
+        "image": "assets/products/laranja-pera.webp",
         "salesOptions": [
-            {
-                "id": "kg",
-                "label": "Por Kg",
-                "unit": "kg",
-                "price": null,
-                "detail": "1 kg"
-            },
-            {
-                "id": "unidade",
-                "label": "Por unidade",
-                "unit": "unidade",
-                "price": null,
-                "detail": "1 laranja"
-            },
-            {
-                "id": "duzia",
-                "label": "Por dúzia (12)",
-                "unit": "dúzia",
-                "price": null,
-                "detail": "12 laranjas"
-            }
+            { "id": "kg", "label": "Por Kg", "unit": "kg", "price": null, "detail": "1 kg" },
+            { "id": "unidade", "label": "Por unidade", "unit": "unidade", "price": null, "detail": "1 laranja" },
+            { "id": "duzia", "label": "Por dúzia (12)", "unit": "dúzia", "price": null, "detail": "12 laranjas" }
         ]
     }
 ]
-  
   </script>
 
 
