@@ -120,10 +120,25 @@
        Para alterar um produto, modifique os campos abaixo:
        name = nome | image = caminho da foto | price = preço em reais
        weight = peso/volume | unit = unidade de venda | description = descrição
-       salesOptions = opções de venda (cada uma pode ter preço próprio).
+       salesOptions = opções de venda (cada opção pode ter preço próprio).
+       Use salesOptions quando o cliente puder escolher entre Kg, unidade, dúzia,
+       metade, unidade inteira, pacote, bandeja ou outras formas de venda.
+       Cada opção tem: id, label (texto do seletor), unit (unidade do preço),
+       price (preço daquela opção) e detail (descrição exibida no carrinho/pedido).
        Para preço a confirmar, use null. Para adicionar produto, copie um bloco {...}.
        As fotos ficam na pasta assets/products/.
        ============================================================ -->
+  <!-- EXEMPLOS DE OPÇÕES DE VENDA (modelos para copiar para um produto):
+       BANANA: salesOptions com Kg, unidade e dúzia (12 bananas).
+       MELANCIA: salesOptions: [
+         {"id":"metade","label":"Metade da melancia","unit":"metade","price":null,"detail":"1/2 melancia"},
+         {"id":"inteira","label":"Melancia inteira","unit":"unidade","price":null,"detail":"1 melancia inteira"}
+       ]
+       OUTROS EXEMPLOS: por Kg + por unidade; por bandeja + por unidade;
+       por pacote + por unidade. Defina um preço para cada opção.
+       Não use price no produto quando ele tiver salesOptions: os preços ficam
+       dentro de cada opção. O seletor, carrinho e e-mail usam a opção escolhida.
+  -->
   <script type="application/json" id="productCatalog">
   [
     {"id":1,"name":"Arroz tipo 1","description":"Pacote tradicional","price":28.90,"weight":"5 kg","unit":"pacote","category":"Mercado","icon":"🍚"},

@@ -26,3 +26,30 @@ A categoria Farmácia está marcada como EM BREVE e não abre o catálogo por en
 IMPORTANTE
 Os preços atuais são demonstrativos. Confira e atualize os valores antes de publicar a loja.
 O fluxo de pedido por e-mail continua usando mailto:; o cliente precisa tocar em Enviar no aplicativo de e-mail.
+
+
+OPÇÕES DE VENDA POR PRODUTO
+Use o campo salesOptions quando um produto puder ser vendido de formas diferentes.
+Cada opção tem preço próprio e aparece em um seletor no cartão do produto.
+
+Exemplos que você pode cadastrar:
+- Banana: por Kg, por unidade ou por dúzia (12 bananas).
+- Melancia: metade ou unidade inteira.
+- Outros produtos: Kg ou unidade; pacote ou unidade; bandeja ou unidade.
+
+MODELO DE MELANCIA (copie para dentro do catálogo e ajuste os preços):
+{
+  "id": 13,
+  "name": "Melancia",
+  "description": "Escolha a quantidade",
+  "category": "Frutas e Hortifruti",
+  "image": "assets/products/melancia.webp",
+  "salesOptions": [
+    {"id": "metade", "label": "Metade da melancia", "unit": "metade", "price": null, "detail": "1/2 melancia"},
+    {"id": "inteira", "label": "Melancia inteira", "unit": "unidade", "price": null, "detail": "1 melancia inteira"}
+  ]
+}
+
+Altere null pelo preço em reais (por exemplo, 8.50). Para produtos com salesOptions,
+não coloque um preço geral: informe o preço em cada opção. O cliente escolhe no site;
+a opção escolhida aparece no carrinho e na mensagem do pedido por e-mail.
