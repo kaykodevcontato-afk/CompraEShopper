@@ -1,13 +1,21 @@
 COMPRAÊ — SITE ATUALIZADO
 
-- Banner promocional removido.
-- Logotipo CompraÊ mantido no site.
-- Checkout abre o aplicativo de e-mail padrão com o pedido preenchido.
-- Destinatário: comprae.shopper@gmail.com.
-- Não exige Resend, Cloudflare Worker ou chave de API para este método.
-- O cliente precisa conferir e tocar em Enviar no aplicativo de e-mail.
-- O carrinho é preservado ao abrir o aplicativo, para evitar perda do pedido.
+COMO EDITAR OS PRODUTOS
+1. Abra o arquivo index.html.
+2. Procure o bloco CATÁLOGO DE PRODUTOS — EDITE AQUI!
+3. Cada produto possui estes campos:
+   - name: nome exibido no site
+   - image: caminho da foto dentro de assets/products/
+   - price: preço em reais (ex.: 5.99). Use null para preço a confirmar.
+   - weight: peso ou volume (ex.: 1 kg, 500 g, 1 L, 1 maço)
+   - unit: unidade de venda (ex.: kg, unidade, pacote, maço)
+   - description: descrição curta
+4. Para trocar a foto, coloque a nova imagem em assets/products/ e atualize o campo image.
+5. Salve o index.html e publique os arquivos no GitHub Pages.
 
-IMPORTANTE: esta versão usa mailto e não envia mensagens automaticamente. Também não anexa PDFs A4 ou 58 mm. Para anexos automáticos, será necessária uma integração de servidor.
+FARMÁCIA
+A categoria Farmácia está marcada como EM BREVE e não abre o catálogo por enquanto.
 
-Consulte docs/CONFIGURAR-EMAIL.md para instruções e limitações.
+IMPORTANTE
+Os preços atuais são demonstrativos. Confira e atualize os valores antes de publicar a loja.
+O fluxo de pedido por e-mail continua usando mailto:; o cliente precisa tocar em Enviar no aplicativo de e-mail.

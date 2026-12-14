@@ -30,3 +30,7 @@ Não. Para esse método simples, não é necessário Resend, Cloudflare Worker, 
 3. Repita em um celular com Gmail ou outro aplicativo de e-mail configurado.
 4. Confira se o destinatário `comprae.shopper@gmail.com`, o assunto e os dados do pedido aparecem corretamente.
 5. Toque em **Enviar** no aplicativo de e-mail e confirme o recebimento na caixa de entrada (e na pasta Spam, se necessário).
+
+
+## Editar produtos
+O catálogo fica no `index.html`, dentro do bloco `CATÁLOGO DE PRODUTOS — EDITE AQUI!`. Edite nome, foto, preço, peso, unidade e descrição diretamente nesse bloco. As imagens devem ficar em `assets/products/`.

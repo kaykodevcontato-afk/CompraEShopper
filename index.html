@@ -37,7 +37,7 @@
       </div>
       <div class="category-grid">
         <button class="category-bubble market" data-category="Mercado"><span class="bubble-icon">🛒</span><strong>Mercado</strong><small>Itens para o dia a dia</small></button>
-        <button class="category-bubble pharmacy" data-category="Farmácia"><span class="bubble-icon">✚</span><strong>Farmácia</strong><small>Cuidados e bem-estar</small></button>
+        <button class="category-bubble pharmacy is-coming-soon" type="button" aria-disabled="true"><span class="bubble-icon">✚</span><strong>Farmácia</strong><small>Em breve</small><span class="coming-soon-tag">EM BREVE</span></button>
         <button class="category-bubble pet" data-category="Pet Shop"><span class="bubble-icon">🐾</span><strong>Pet Shop</strong><small>Carinho para seu pet</small></button>
         <button class="category-bubble produce" data-category="Frutas e Hortifruti"><span class="bubble-icon">🍎</span><strong>Frutas e Hortifruti</strong><small>Fresquinho para você</small></button>
       </div>
@@ -52,7 +52,7 @@
         <div class="filter-row" id="filterRow">
           <button class="filter-chip active" data-filter="Todos">Todos</button>
           <button class="filter-chip" data-filter="Mercado">Mercado</button>
-          <button class="filter-chip" data-filter="Farmácia">Farmácia</button>
+          <button class="filter-chip is-coming-soon-chip" type="button" disabled>Farmácia · Em breve</button>
           <button class="filter-chip" data-filter="Pet Shop">Pet Shop</button>
           <button class="filter-chip" data-filter="Frutas e Hortifruti">Frutas e Hortifruti</button>
         </div>
@@ -115,6 +115,31 @@
   </div>
 
   <a class="whatsapp-float" id="whatsappHelp" href="#" target="_blank" rel="noopener" aria-label="Atendimento pelo WhatsApp">◔</a>
+  <!-- ============================================================
+       CATÁLOGO DE PRODUTOS — EDITE AQUI!
+       Para alterar um produto, modifique os campos abaixo:
+       name = nome | image = caminho da foto | price = preço em reais
+       weight = peso/volume | unit = unidade de venda | description = descrição
+       Para preço a confirmar, use null. Para adicionar produto, copie um bloco {...}.
+       As fotos ficam na pasta assets/products/.
+       ============================================================ -->
+  <script type="application/json" id="productCatalog">
+  [
+    {"id":1,"name":"Arroz tipo 1","description":"Pacote tradicional","price":28.90,"weight":"5 kg","unit":"pacote","category":"Mercado","icon":"🍚"},
+    {"id":2,"name":"Leite integral","description":"Leite longa vida","price":6.49,"weight":"1 L","unit":"caixa","category":"Mercado","icon":"🥛"},
+    {"id":3,"name":"Café torrado","description":"Para seu dia começar bem","price":14.90,"weight":"250 g","unit":"pacote","category":"Mercado","icon":"☕"},
+    {"id":4,"name":"Sabonete","description":"Higiene e cuidado diário","price":3.99,"weight":"90 g","unit":"unidade","category":"Farmácia","icon":"🧼"},
+    {"id":5,"name":"Creme dental","description":"Higiene bucal","price":7.50,"weight":"90 g","unit":"unidade","category":"Farmácia","icon":"🪥"},
+    {"id":6,"name":"Ração para cães","description":"Alimento para seu melhor amigo","price":18.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐶"},
+    {"id":7,"name":"Ração para gatos","description":"Nutrição para seu gatinho","price":21.90,"weight":"1 kg","unit":"pacote","category":"Pet Shop","icon":"🐱"},
+    {"id":8,"name":"Banana-prata","description":"Fruta selecionada","price":5.99,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/banana-prata.webp"},
+    {"id":9,"name":"Maçã nacional","description":"Fruta fresca","price":9.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/maca-nacional.webp"},
+    {"id":10,"name":"Tomate fresco","description":"Ideal para suas receitas","price":7.90,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/tomate-fresco.webp"},
+    {"id":11,"name":"Coentro fresco","description":"Tempero fresco","price":null,"weight":"1 maço","unit":"maço","category":"Frutas e Hortifruti","image":"assets/products/coentro-fresco.webp"},
+    {"id":12,"name":"Laranja-pera","description":"Fruta cítrica selecionada","price":null,"weight":"1 kg","unit":"kg","category":"Frutas e Hortifruti","image":"assets/products/laranja-pera.webp"}
+  ]
+  </script>
+
   <script src="js/app.js"></script>
 </body>
 </html>
