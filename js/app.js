@@ -95,6 +95,7 @@ function renderCart(){
 }
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","false")}
 function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show");document.getElementById("cartDrawer").setAttribute("aria-hidden","true")}
+function clearCartAfterOrder(){cart=[];saveCart();renderCart();document.getElementById("copyOrderFeedback").textContent="Pedido concluído! Seu carrinho foi esvaziado.";}
 function buildOrderMessage(data){
   const lines=cart.map(item=>{
     const p=products.find(product=>product.id===item.id);
@@ -226,6 +227,7 @@ async function sendPendingOrder(channel) {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Não foi possível enviar o pedido.");
       button.querySelector(".send-channel-copy small").textContent = `Pedido ${result.orderId} enviado com PDFs A4 e 58 mm.`;
+      clearCartAfterOrder();
       alert(`Pedido enviado para ${ORDER_RECEIVER_EMAIL}! Os PDFs A4 e 58 mm estão anexados para impressão.`);
     } catch (error) {
       button.querySelector(".send-channel-copy small").textContent = "Não foi possível enviar automaticamente. Tente novamente.";
@@ -239,7 +241,8 @@ async function sendPendingOrder(channel) {
   if (channel === "instagram") {
     try {
       await copyOrderMessage(body);
-      document.getElementById("copyOrderFeedback").textContent = "Pedido copiado! Agora abra o Instagram e cole a mensagem na conversa.";
+      document.getElementById("copyOrderFeedback").textContent = "Pedido copiado! Cole na conversa do Instagram e envie. Depois, confirme abaixo para esvaziar o carrinho.";
+      document.getElementById("confirmInstagramSent").hidden = false;
       window.open("https://www.instagram.com/comprae_shopper/?hl=pt-br", "_blank", "noopener,noreferrer");
     } catch (error) {
       alert("Não foi possível copiar o pedido automaticamente. Use o botão Copiar pedido e tente novamente.");
@@ -268,6 +271,7 @@ document.getElementById("copyOrderButton").addEventListener("click", async () =>
 });
 document.getElementById("sendByEmail").addEventListener("click", () => sendPendingOrder("email"));
 document.getElementById("sendByInstagram").addEventListener("click", () => sendPendingOrder("instagram"));
+document.getElementById("confirmInstagramSent").addEventListener("click", () => { clearCartAfterOrder(); document.getElementById("confirmInstagramSent").hidden = true; });
 document.getElementById("closeSendChoice").addEventListener("click", () => {
   sendChoiceModal.classList.remove("show");
   checkoutModal.classList.add("show");
